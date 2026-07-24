@@ -1,10 +1,17 @@
 import { useParams } from "react-router";
+import { motion } from "motion/react";
 import { CalendarClock, Layers, MapPin, Ruler } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LoadingState, ErrorState } from "@/components/ui/StateViews";
+import { Reveal } from "@/components/motion/Reveal";
+import {
+  editorialTransition,
+  fadeUpVariants,
+  REVEAL_VIEWPORT_MARGIN,
+} from "@/components/motion/presets";
 import { useProjectDetail } from "@/features/catalog/hooks/useProjectDetail";
 import { Gallery } from "@/features/catalog/components/Gallery";
 import { PlansGrid } from "@/features/catalog/components/PlansGrid";
@@ -42,51 +49,88 @@ export function ProjectDetailPage() {
       <section className="relative overflow-hidden bg-navy text-ivory">
         {project.cover_image_url && (
           <>
-            <img
+            <motion.img
               src={project.cover_image_url}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover opacity-35"
+              initial={{ scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={editorialTransition(1.8)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/85 to-navy/50" />
           </>
         )}
-        <Container className="relative flex min-h-[55vh] flex-col justify-end gap-4 py-20">
-          <Badge status={project.statut} className="w-fit" />
-          <h1 className="font-display text-4xl sm:text-5xl">{project.nom_projet}</h1>
-          {project.adresse && (
-            <p className="flex items-center gap-2 text-ivory/80">
-              <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
-              {project.adresse}
-            </p>
-          )}
+        <Container className="relative flex min-h-[55vh] flex-col justify-end py-20">
+          <motion.div
+            className="flex flex-col gap-4"
+            initial="hidden"
+            animate="visible"
+            transition={{ staggerChildren: 0.12, delayChildren: 0.15 }}
+          >
+            <motion.div variants={fadeUpVariants}>
+              <Badge status={project.statut} className="w-fit" />
+            </motion.div>
+            <motion.h1
+              variants={fadeUpVariants}
+              className="font-display text-4xl sm:text-5xl"
+            >
+              {project.nom_projet}
+            </motion.h1>
+            {project.adresse && (
+              <motion.p
+                variants={fadeUpVariants}
+                className="flex items-center gap-2 text-ivory/80"
+              >
+                <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
+                {project.adresse}
+              </motion.p>
+            )}
+          </motion.div>
         </Container>
       </section>
 
       <section className="py-16">
         <Container className="grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div>
-            <SectionHeading title={project.headline || "Présentation du projet"} />
-            <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-stone">
-              {project.description}
-            </p>
+            <Reveal>
+              <SectionHeading title={project.headline || "Présentation du projet"} />
+              <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-stone">
+                {project.description}
+              </p>
+            </Reveal>
 
             {project.highlights.length > 0 && (
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              <motion.ul
+                className="mt-8 grid gap-3 sm:grid-cols-2"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{
+                  once: true,
+                  amount: 0.2,
+                  margin: REVEAL_VIEWPORT_MARGIN,
+                }}
+                transition={{ staggerChildren: 0.08 }}
+              >
                 {project.highlights.map((highlight) => (
-                  <li
+                  <motion.li
                     key={highlight}
+                    variants={fadeUpVariants}
                     className="flex items-center gap-2 rounded-xl bg-ivory-soft px-4 py-3 text-sm text-navy"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                     {highlight}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             )}
           </div>
 
-          <aside className="space-y-4 rounded-3xl border border-line bg-white p-6">
+          <Reveal
+            direction="left"
+            delay={0.2}
+            className="h-fit space-y-4 rounded-3xl border border-line bg-white p-6"
+          >
             <h2 className="font-display text-lg text-navy">Informations clés</h2>
             <dl className="space-y-3 text-sm text-stone">
               {project.nombre_blocs !== null && (
@@ -127,17 +171,19 @@ export function ProjectDetailPage() {
             <Button as="link" to="/contact" variant="secondary" className="w-full">
               Demander plus d'informations
             </Button>
-          </aside>
+          </Reveal>
         </Container>
       </section>
 
       {photos.length > 0 && (
         <section className="border-t border-line py-16">
           <Container>
-            <SectionHeading eyebrow="Galerie" title="Photos du projet" />
-            <div className="mt-10">
+            <Reveal>
+              <SectionHeading eyebrow="Galerie" title="Photos du projet" />
+            </Reveal>
+            <Reveal delay={0.15} amount={0.1} className="mt-10">
               <Gallery photos={photos} />
-            </div>
+            </Reveal>
           </Container>
         </section>
       )}
@@ -145,10 +191,12 @@ export function ProjectDetailPage() {
       {plans.length > 0 && (
         <section className="border-t border-line bg-ivory-soft py-16">
           <Container>
-            <SectionHeading eyebrow="Typologies" title="Plans des appartements" />
-            <div className="mt-10">
+            <Reveal>
+              <SectionHeading eyebrow="Typologies" title="Plans des appartements" />
+            </Reveal>
+            <Reveal delay={0.15} amount={0.1} className="mt-10">
               <PlansGrid plans={plans} />
-            </div>
+            </Reveal>
           </Container>
         </section>
       )}
@@ -156,10 +204,14 @@ export function ProjectDetailPage() {
       {tours.length > 0 && (
         <section className="border-t border-line py-16">
           <Container>
-            <SectionHeading eyebrow="Immersion" title="Visite virtuelle" />
+            <Reveal>
+              <SectionHeading eyebrow="Immersion" title="Visite virtuelle" />
+            </Reveal>
             <div className="mt-10 space-y-8">
               {tours.map((tour) => (
-                <VirtualTourViewer key={tour.id} tour={tour} />
+                <Reveal key={tour.id} amount={0.1}>
+                  <VirtualTourViewer tour={tour} />
+                </Reveal>
               ))}
             </div>
           </Container>
@@ -168,30 +220,38 @@ export function ProjectDetailPage() {
 
       <section className="border-t border-line bg-ivory-soft py-16">
         <Container>
-          <SectionHeading
-            eyebrow="Disponibilités"
-            title="Appartements, parkings et celliers"
-          />
-          <div className="mt-10">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Disponibilités"
+              title="Appartements, parkings et celliers"
+            />
+          </Reveal>
+          <Reveal delay={0.15} amount={0.1} className="mt-10">
             <UnitsTable units={units} />
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       <section className="bg-navy py-16 text-center text-ivory">
         <Container>
-          <h2 className="font-display text-2xl sm:text-3xl">
-            Intéressé par {project.nom_projet}&nbsp;?
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-ivory/80">
-            Contactez notre équipe pour organiser une visite ou réserver votre
-            bien dès aujourd'hui.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Button as="link" to="/contact" size="lg" variant="secondary">
-              Réserver ce bien
-            </Button>
-          </div>
+          <Reveal>
+            <h2 className="font-display text-2xl sm:text-3xl">
+              Intéressé par {project.nom_projet}&nbsp;?
+            </h2>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mx-auto mt-3 max-w-lg text-ivory/80">
+              Contactez notre équipe pour organiser une visite ou réserver votre
+              bien dès aujourd'hui.
+            </p>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
+              <Button as="link" to="/contact" size="lg" variant="secondary">
+                Réserver ce bien
+              </Button>
+            </div>
+          </Reveal>
         </Container>
       </section>
     </div>

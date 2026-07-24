@@ -11,7 +11,7 @@ export function ProjectCard({
   return (
     <Link
       to={`/projets/${project.slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow duration-300 ease-out hover:shadow-xl"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow duration-300 ease-out hover:shadow-xl"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ivory-soft">
         {project.cover_image_url ? (

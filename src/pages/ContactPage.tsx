@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/motion/Reveal";
 import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
 import { getContactSettings } from "@/features/catalog/settingsTypes";
 import {
@@ -45,7 +47,7 @@ export function ContactPage() {
   return (
     <div className="py-20 sm:py-24">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <div>
+        <Reveal immediate>
           <SectionHeading
             titleAs="h1"
             eyebrow="Contact"
@@ -69,12 +71,32 @@ export function ContactPage() {
               {contact.address}
             </p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="rounded-3xl border border-line bg-white p-8">
+        <Reveal
+          immediate
+          delay={0.15}
+          className="rounded-3xl border border-line bg-white p-8"
+        >
           {isSubmitted ? (
-            <div className="flex flex-col items-center gap-4 py-12 text-center">
-              <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+            <motion.div
+              className="flex flex-col items-center gap-4 py-12 text-center"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 18,
+                  delay: 0.15,
+                }}
+              >
+                <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+              </motion.span>
               <h2 className="font-display text-2xl text-navy">
                 Merci pour votre message&nbsp;!
               </h2>
@@ -84,7 +106,7 @@ export function ContactPage() {
               <Button variant="ghost" onClick={() => setIsSubmitted(false)}>
                 Envoyer un autre message
               </Button>
-            </div>
+            </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div>
@@ -157,7 +179,7 @@ export function ContactPage() {
               </p>
             </form>
           )}
-        </div>
+        </Reveal>
       </Container>
     </div>
   );

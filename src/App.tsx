@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router";
+import { MotionConfig } from "motion/react";
 import { AuthProvider } from "@/features/auth/AuthContext";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { AdminLayout } from "@/features/admin/components/AdminLayout";
@@ -14,28 +15,30 @@ import { AdminProjectEditorPage } from "@/pages/admin/AdminProjectEditorPage";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route element={<PublicLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="projets" element={<ProjectsPage />} />
-            <Route path="projets/:slug" element={<ProjectDetailPage />} />
-            <Route path="contact" element={<ContactPage />} />
-          </Route>
-
-          <Route path="login" element={<LoginPage />} />
-
-          <Route element={<RequireAdminRoute />}>
-            <Route path="admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardPage />} />
-              <Route path="projets/:projectId" element={<AdminProjectEditorPage />} />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <AuthProvider>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route index element={<HomePage />} />
+              <Route path="projets" element={<ProjectsPage />} />
+              <Route path="projets/:slug" element={<ProjectDetailPage />} />
+              <Route path="contact" element={<ContactPage />} />
             </Route>
-          </Route>
 
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+            <Route path="login" element={<LoginPage />} />
+
+            <Route element={<RequireAdminRoute />}>
+              <Route path="admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="projets/:projectId" element={<AdminProjectEditorPage />} />
+              </Route>
+            </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

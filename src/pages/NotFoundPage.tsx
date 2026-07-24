@@ -1,0 +1,17 @@
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+
+export function NotFoundPage() {
+  return (
+    <Container className="flex min-h-[60vh] flex-col items-center justify-center gap-4 py-24 text-center">
+      <p className="font-display text-6xl text-gold-deep">404</p>
+      <h1 className="font-display text-2xl text-navy">Page introuvable</h1>
+      <p className="max-w-md text-sm text-stone">
+        La page que vous recherchez n'existe pas ou a été déplacée.
+      </p>
+      <Button as="link" to="/" variant="secondary">
+        Retour à l'accueil
+      </Button>
+    </Container>
+  );
+}

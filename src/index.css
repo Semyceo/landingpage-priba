@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-sans: "Inter", "system-ui", sans-serif;
+
+  --color-ivory: #f8f5ee;
+  --color-ivory-soft: #f1ede2;
+  --color-navy: #0b1e33;
+  --color-navy-deep: #071526;
+  --color-navy-light: #16324f;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e4c878;
+  --color-gold-soft: #f1e2b8;
+  /* Variante foncée de l'or, utilisée pour le texte sur fonds clairs afin de
+     respecter le contraste minimum WCAG 2 AA (4.5:1). Le "gold" standard
+     n'est utilisé comme couleur de texte que sur fonds sombres (navy). */
+  --color-gold-deep: #7a5c1a;
+  --color-ink: #1c1f26;
+  --color-stone: #6b6a63;
+  --color-stone-light: #a6a495;
+  --color-line: #e3ddcd;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-gold-soft);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}

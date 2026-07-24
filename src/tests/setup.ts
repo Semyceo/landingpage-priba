@@ -1,0 +1,18 @@
+import "@testing-library/jest-dom/vitest";
+import { vi } from "vitest";
+
+vi.stubEnv("VITE_SUPABASE_URL", "https://test-project.supabase.co");
+vi.stubEnv("VITE_SUPABASE_ANON_KEY", "test-anon-key-0123456789");
+
+if (typeof window !== "undefined" && !window.matchMedia) {
+  window.matchMedia = (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  });
+}

@@ -1,0 +1,78 @@
+import { Link } from "react-router";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
+import { getContactSettings } from "@/features/catalog/settingsTypes";
+
+export function Footer() {
+  const { settings } = useSiteSettings();
+  const contact = getContactSettings(settings);
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="bg-navy text-ivory/80">
+      <Container className="grid gap-12 py-16 md:grid-cols-3">
+        <div>
+          <p className="font-display text-2xl text-ivory">PRIBA</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
+            Promotion Immobilière Ben Ayed — Entreprise familiale fondée en
+            1989, PRIBA conçoit et livre des résidences haut standing en
+            Tunisie, du plan à la remise des clés.
+          </p>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-gold">
+            Navigation
+          </p>
+          <ul className="mt-4 space-y-3 text-sm text-ivory/70">
+            <li>
+              <Link className="hover:text-ivory" to="/">
+                Accueil
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:text-ivory" to="/projets">
+                Nos projets
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:text-ivory" to="/contact">
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-gold">
+            Contact
+          </p>
+          <ul className="mt-4 space-y-3 text-sm text-ivory/70">
+            {contact.phone && (
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>{contact.phone}</span>
+              </li>
+            )}
+            <li className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>{contact.email}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>{contact.address}</span>
+            </li>
+          </ul>
+        </div>
+      </Container>
+
+      <div className="border-t border-ivory/10">
+        <Container className="flex flex-col gap-2 py-6 text-xs text-ivory/50 md:flex-row md:items-center md:justify-between">
+          <p>© {year} PRIBA — Promotion Immobilière Ben Ayed. Tous droits réservés.</p>
+          <p>Visuels d'illustration, non contractuels.</p>
+        </Container>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,28 @@
+import { z } from "zod";
+
+const envSchema = z.object({
+  VITE_SUPABASE_URL: z.string().url({
+    message: "VITE_SUPABASE_URL doit être une URL Supabase valide.",
+  }),
+  VITE_SUPABASE_ANON_KEY: z.string().min(20, {
+    message: "VITE_SUPABASE_ANON_KEY est manquante ou invalide.",
+  }),
+});
+
+function loadEnv() {
+  const parsed = envSchema.safeParse(import.meta.env);
+
+  if (!parsed.success) {
+    const details = parsed.error.issues
+      .map((issue) => `- ${issue.path.join(".")}: ${issue.message}`)
+      .join("\n");
+
+    throw new Error(
+      `Configuration invalide des variables d'environnement Vite :\n${details}\n\nVérifiez votre fichier .env.local (voir .env.example).`,
+    );
+  }
+
+  return parsed.data;
+}
+
+export const env = loadEnv();

@@ -3,7 +3,7 @@
 -- par l'API quand il est désactivé pour un projet (pas seulement caché en UI).
 
 alter table public.priba_site_projects
-  add column filters_config jsonb not null default '{
+  add column if not exists filters_config jsonb not null default '{
     "showPrice": true,
     "floorFilter": true,
     "typeFilter": true,
@@ -31,12 +31,15 @@ select
   sp.description,
   sp.highlights,
   sp.display_order,
-  sp.filters_config,
   coalesce(
     cover.external_url,
     'https://brtdxwwxomrhtrbjnocs.supabase.co/storage/v1/object/public/priba-site-media/' || cover.storage_path
   ) as cover_image_url,
-  cover.alt_text as cover_image_alt
+  cover.alt_text as cover_image_alt,
+  -- Nouvelle colonne ajoutée en FIN de liste : `create or replace view` exige
+  -- que les colonnes préexistantes gardent nom/type/position à l'identique et
+  -- n'autorise l'ajout qu'à la fin (sinon : "cannot change name of view column").
+  sp.filters_config
 from public.immeubles i
 join public.priba_site_projects sp on sp.immeuble_id = i.id
 left join lateral (

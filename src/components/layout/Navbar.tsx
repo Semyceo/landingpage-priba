@@ -14,7 +14,6 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { to: "/", label: "Accueil" },
   { to: "/projets", label: "Nos projets" },
-  { to: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {

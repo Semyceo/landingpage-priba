@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -43,6 +43,7 @@ export function ContactPage() {
   const [residences, setResidences] = useState<PribaSiteCatalogImmeubleRow[]>([]);
   const [residenceUnits, setResidenceUnits] = useState<ProjectUnits | null>(null);
   const [selectedBienValue, setSelectedBienValue] = useState("");
+  const latestResidenceSlugRef = useRef("");
 
   useEffect(() => {
     catalogService.listPublishedProjects().then(setResidences).catch(() => {
@@ -55,6 +56,8 @@ export function ContactPage() {
   }
 
   function handleResidenceChange(slug: string) {
+    latestResidenceSlugRef.current = slug;
+
     const residence = residences.find((item) => item.slug === slug);
     setValues((prev) => ({
       ...prev,
@@ -69,8 +72,14 @@ export function ContactPage() {
     if (!slug) return;
     catalogService
       .getProjectDetailBySlug(slug)
-      .then((detail) => setResidenceUnits(detail?.units ?? null))
-      .catch(() => setResidenceUnits(null));
+      .then((detail) => {
+        if (latestResidenceSlugRef.current !== slug) return; // réponse obsolète, on l'ignore
+        setResidenceUnits(detail?.units ?? null);
+      })
+      .catch(() => {
+        if (latestResidenceSlugRef.current !== slug) return;
+        setResidenceUnits(null);
+      });
   }
 
   function handleBlocChange(bloc: string) {

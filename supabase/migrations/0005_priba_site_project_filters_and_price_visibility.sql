@@ -73,7 +73,7 @@ select
   case
     when coalesce((sp.filters_config->>'showPrice')::boolean, false) then a.prix_vente_ttc
     else null
-  end as prix_vente_ttc,
+  end::numeric(15,2) as prix_vente_ttc,
   a.statut
 from public.appartements a
 join public.immeubles i on i.id = a.immeuble_id
@@ -93,7 +93,7 @@ select
   case
     when coalesce((sp.filters_config->>'showPrice')::boolean, false) then p.prix_vente
     else null
-  end as prix_vente,
+  end::numeric(15,2) as prix_vente,
   p.statut
 from public.places_parking p
 join public.immeubles i on i.id = p.immeuble_id
@@ -114,7 +114,7 @@ select
   case
     when coalesce((sp.filters_config->>'showPrice')::boolean, false) then c.prix_vente_ttc
     else null
-  end as prix_vente_ttc,
+  end::numeric(15,2) as prix_vente_ttc,
   c.statut
 from public.celliers c
 join public.immeubles i on i.id = c.immeuble_id

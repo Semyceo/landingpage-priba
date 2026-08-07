@@ -40,10 +40,17 @@ export function Navbar() {
       >
         <NavLink
           to="/"
-          className="font-display text-2xl tracking-wide text-navy"
+          className="flex items-center"
           onClick={() => setIsOpen(false)}
         >
-          PRIBA
+          <img
+            src="/logo-priba.png"
+            alt="PRIBA Promotion Immobilière Ben Ayed"
+            className={cn(
+              "w-auto transition-[height] duration-300 ease-out",
+              isScrolled ? "h-9" : "h-11",
+            )}
+          />
         </NavLink>
 
         <nav className="hidden items-center gap-10 md:flex" aria-label="Navigation principale">

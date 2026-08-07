@@ -16,7 +16,11 @@ export function Footer() {
       <StaggerGroup amount={0.2}>
         <Container className="grid gap-12 py-16 md:grid-cols-3">
           <StaggerItem>
-            <p className="font-display text-2xl text-ivory">PRIBA</p>
+            <img
+              src="/logo-priba.png"
+              alt="PRIBA Promotion Immobilière Ben Ayed"
+              className="h-12 w-auto"
+            />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
               Promotion Immobilière Ben Ayed — Entreprise familiale fondée en
               1989, PRIBA conçoit et livre des résidences haut standing en

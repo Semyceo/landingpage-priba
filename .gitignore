@@ -29,3 +29,6 @@ playwright/.cache
 *.njsproj
 *.sln
 *.sw?
+
+# Git worktrees (local scratch, never commit)
+.worktrees/

@@ -28,3 +28,35 @@ services:
         sync: false
       - key: VITE_SUPABASE_ANON_KEY
         sync: false
+      - key: VITE_QUOTE_API_URL
+        sync: false
+
+  - type: web
+    runtime: node
+    name: priba-quote-api
+    repo: https://github.com/Semyceo/landingpage-priba
+    branch: master
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: QUOTE_RECIPIENT_EMAIL
+        sync: false
+      - key: MAIL_SERVICE_PROVIDER
+        sync: false
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_PASS
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

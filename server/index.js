@@ -1,0 +1,60 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import rateLimit from "express-rate-limit";
+import { z } from "zod";
+import { sendEmail } from "./utils/sendEmail.js";
+import { quoteRequestEmail } from "./utils/mailTemplates.js";
+
+const app = express();
+app.use(express.json());
+app.use(cors({ origin: process.env.ALLOWED_ORIGIN }));
+
+const quoteRequestLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+const quoteRequestSchema = z.object({
+  fullName: z.string().trim().min(1),
+  email: z.string().trim().email(),
+  phone: z.string().trim().optional().default(""),
+  message: z.string().trim().min(10),
+  residenceLabel: z.string().trim().optional().default(""),
+  bloc: z.string().trim().optional().default(""),
+  bienLabel: z.string().trim().optional().default(""),
+});
+
+app.post("/api/quote-request", quoteRequestLimiter, async (req, res) => {
+  const parsed = quoteRequestSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: "Formulaire invalide." });
+  }
+
+  const recipient =
+    process.env.QUOTE_RECIPIENT_EMAIL ||
+    process.env.GMAIL_USER ||
+    process.env.SMTP_USER;
+
+  if (!recipient) {
+    console.error("QUOTE_RECIPIENT_EMAIL is not configured");
+    return res.status(500).json({ error: "Service e-mail non configuré." });
+  }
+
+  try {
+    await sendEmail(quoteRequestEmail(recipient, parsed.data));
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error("Failed to send quote request email:", error);
+    return res.status(502).json({ error: "Envoi de l'e-mail impossible." });
+  }
+});
+
+app.get("/health", (_req, res) => res.status(200).send("ok"));
+
+const port = process.env.PORT ?? 3001;
+app.listen(port, () => {
+  console.log(`priba-quote-api listening on port ${port}`);
+});

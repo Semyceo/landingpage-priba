@@ -326,7 +326,7 @@ export function ContactPage() {
                   size="lg"
                   variant="secondary"
                   className="flex-1"
-                  disabled={!env.VITE_QUOTE_API_URL || emailStatus === "sending"}
+                  disabled={emailStatus === "sending"}
                 >
                   {emailStatus === "sending" ? "Envoi…" : "Envoyer par e-mail"}
                 </Button>
@@ -340,15 +340,9 @@ export function ContactPage() {
                   Envoyer sur WhatsApp
                 </Button>
               </div>
-              {!env.VITE_QUOTE_API_URL && (
-                <p className="text-center text-xs text-stone">
-                  L'envoi par e-mail est momentanément indisponible. Utilisez le bouton
-                  WhatsApp pour nous contacter.
-                </p>
-              )}
-              {env.VITE_QUOTE_API_URL && emailStatus === "error" && (
+              {emailStatus === "error" && (
                 <p className="text-center text-xs text-red-600">
-                  L'envoi par e-mail a échoué. Réessayez ou utilisez le bouton WhatsApp.
+                  L'envoi a échoué. Veuillez réessayer dans un instant.
                 </p>
               )}
             </form>

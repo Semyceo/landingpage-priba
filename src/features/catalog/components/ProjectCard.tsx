@@ -22,8 +22,11 @@ export function ProjectCard({
             className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-stone-light">
-            Visuel à venir
+          <div
+            className="flex h-full items-center justify-center font-display text-4xl text-stone-light/50"
+            aria-hidden="true"
+          >
+            {project.nom_projet.charAt(0)}
           </div>
         )}
         <div className="absolute left-4 top-4">

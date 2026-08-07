@@ -2,9 +2,11 @@
 -- type, tri surface) et fait en sorte que le prix ne soit jamais transmis
 -- par l'API quand il est désactivé pour un projet (pas seulement caché en UI).
 
+-- showPrice est à false par défaut : les prix sont masqués côté visiteurs tant
+-- qu'un membre de PRIBA ne les active pas explicitement sur la fiche projet.
 alter table public.priba_site_projects
   add column if not exists filters_config jsonb not null default '{
-    "showPrice": true,
+    "showPrice": false,
     "floorFilter": true,
     "typeFilter": true,
     "surfaceSort": true
@@ -69,7 +71,7 @@ select
   a.type_appartement,
   a.orientation,
   case
-    when coalesce((sp.filters_config->>'showPrice')::boolean, true) then a.prix_vente_ttc
+    when coalesce((sp.filters_config->>'showPrice')::boolean, false) then a.prix_vente_ttc
     else null
   end as prix_vente_ttc,
   a.statut
@@ -89,7 +91,7 @@ select
   p.reference,
   p.bloc,
   case
-    when coalesce((sp.filters_config->>'showPrice')::boolean, true) then p.prix_vente
+    when coalesce((sp.filters_config->>'showPrice')::boolean, false) then p.prix_vente
     else null
   end as prix_vente,
   p.statut
@@ -110,7 +112,7 @@ select
   c.bloc,
   c.surface,
   case
-    when coalesce((sp.filters_config->>'showPrice')::boolean, true) then c.prix_vente_ttc
+    when coalesce((sp.filters_config->>'showPrice')::boolean, false) then c.prix_vente_ttc
     else null
   end as prix_vente_ttc,
   c.statut

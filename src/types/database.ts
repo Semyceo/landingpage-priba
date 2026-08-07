@@ -18,8 +18,13 @@ export interface FiltersConfig {
   surfaceSort: boolean;
 }
 
+/**
+ * Le prix est masqué par défaut côté visiteurs : il ne s'affiche que si un
+ * membre de PRIBA coche explicitement « Afficher les prix » sur la fiche du
+ * projet. Les trois filtres, eux, sont proposés par défaut.
+ */
 export const DEFAULT_FILTERS_CONFIG: FiltersConfig = {
-  showPrice: true,
+  showPrice: false,
   floorFilter: true,
   typeFilter: true,
   surfaceSort: true,

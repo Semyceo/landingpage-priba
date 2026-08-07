@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
 import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
 import { getContactSettings } from "@/features/catalog/settingsTypes";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 
 export function Footer() {
   const { settings } = useSiteSettings();
@@ -40,7 +41,7 @@ export function Footer() {
               </li>
               <li>
                 <Link className="hover:text-ivory" to="/contact">
-                  Contact
+                  Demander un devis
                 </Link>
               </li>
             </ul>
@@ -69,6 +70,29 @@ export function Footer() {
           </StaggerItem>
         </Container>
       </StaggerGroup>
+
+      <div className="border-t border-ivory/10 py-16">
+        <Container className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="overflow-hidden rounded-2xl border border-ivory/10">
+            <iframe
+              title="Localisation PRIBA"
+              src="https://www.google.com/maps?q=8+Rue+des+Min%C3%A9raux%2C+2035+Tunis%2C+Tunisie&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-64 w-full border-0"
+            />
+          </div>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold">
+              Suivez-nous
+            </p>
+            <p className="mt-3 max-w-xs text-sm text-ivory/70">
+              8 Rue des Minéraux, 2035 Tunis, Tunisie
+            </p>
+            <SocialLinks className="mt-5 flex gap-3" />
+          </div>
+        </Container>
+      </div>
 
       <div className="border-t border-ivory/10">
         <Container className="flex flex-col gap-2 py-6 text-xs text-ivory/50 md:flex-row md:items-center md:justify-between">

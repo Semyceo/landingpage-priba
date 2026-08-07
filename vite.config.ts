@@ -19,7 +19,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/tests/setup.ts"],
     css: true,
-    exclude: ["node_modules", "e2e", "dist"],
+    exclude: ["node_modules", "e2e", "dist", "server"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],

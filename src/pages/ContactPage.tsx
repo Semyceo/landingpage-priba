@@ -1,17 +1,23 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
+import { env } from "@/lib/env";
 import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
 import { getContactSettings } from "@/features/catalog/settingsTypes";
+import { catalogService } from "@/features/catalog/api/catalogService";
+import { getUniqueBlocs, getBienOptions } from "@/features/catalog/quoteFormOptions";
+import { buildWhatsAppUrl } from "@/features/catalog/buildWhatsAppMessage";
 import {
   validateContactForm,
   type ContactFormErrors,
   type ContactFormValues,
 } from "@/features/catalog/contactFormValidation";
+import type { PribaSiteCatalogImmeubleRow } from "@/types/database";
+import type { ProjectUnits } from "@/features/catalog/api/catalogService";
 
 const EMPTY_FORM: ContactFormValues = {
   fullName: "",
@@ -24,29 +30,95 @@ const EMPTY_FORM: ContactFormValues = {
   bienLabel: "",
 };
 
+type EmailStatus = "idle" | "sending" | "sent" | "error";
+
 export function ContactPage() {
   const { settings } = useSiteSettings();
   const contact = getContactSettings(settings);
 
   const [values, setValues] = useState<ContactFormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<EmailStatus>("idle");
+
+  const [residences, setResidences] = useState<PribaSiteCatalogImmeubleRow[]>([]);
+  const [residenceUnits, setResidenceUnits] = useState<ProjectUnits | null>(null);
+  const [selectedBienValue, setSelectedBienValue] = useState("");
+
+  useEffect(() => {
+    catalogService.listPublishedProjects().then(setResidences).catch(() => {
+      setResidences([]);
+    });
+  }, []);
 
   function handleChange(field: keyof ContactFormValues, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function handleResidenceChange(slug: string) {
+    const residence = residences.find((item) => item.slug === slug);
+    setValues((prev) => ({
+      ...prev,
+      residenceSlug: slug,
+      residenceLabel: residence?.nom_projet ?? "",
+      bloc: "",
+      bienLabel: "",
+    }));
+    setSelectedBienValue("");
+    setResidenceUnits(null);
+
+    if (!slug) return;
+    catalogService
+      .getProjectDetailBySlug(slug)
+      .then((detail) => setResidenceUnits(detail?.units ?? null))
+      .catch(() => setResidenceUnits(null));
+  }
+
+  function handleBlocChange(bloc: string) {
+    setValues((prev) => ({ ...prev, bloc, bienLabel: "" }));
+    setSelectedBienValue("");
+  }
+
+  function handleBienChange(value: string, label: string) {
+    setSelectedBienValue(value);
+    setValues((prev) => ({ ...prev, bienLabel: label }));
+  }
+
+  function runValidation(): boolean {
     const validationErrors = validateContactForm(values);
     setErrors(validationErrors);
+    return Object.keys(validationErrors).length === 0;
+  }
 
-    if (Object.keys(validationErrors).length === 0) {
-      // Démonstration : aucun e-mail réel n'est envoyé.
-      setIsSubmitted(true);
+  async function handleEmailSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!runValidation()) return;
+
+    setEmailStatus("sending");
+    try {
+      const response = await fetch(`${env.VITE_QUOTE_API_URL}/api/quote-request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error("Envoi impossible");
+      setEmailStatus("sent");
       setValues(EMPTY_FORM);
+      setSelectedBienValue("");
+      setResidenceUnits(null);
+    } catch {
+      setEmailStatus("error");
     }
   }
+
+  function handleWhatsAppClick() {
+    if (!runValidation()) return;
+    window.open(buildWhatsAppUrl(values), "_blank", "noopener,noreferrer");
+  }
+
+  const blocOptions = residenceUnits ? getUniqueBlocs(residenceUnits) : [];
+  const bienOptions = residenceUnits
+    ? getBienOptions(residenceUnits, values.bloc)
+    : [];
 
   return (
     <div className="py-20 sm:py-24">
@@ -54,7 +126,7 @@ export function ContactPage() {
         <Reveal immediate>
           <SectionHeading
             titleAs="h1"
-            eyebrow="Contact"
+            eyebrow="Devis"
             title="Parlons de votre projet"
             subtitle="Notre équipe commerciale vous répond rapidement pour organiser une visite ou répondre à vos questions."
           />
@@ -82,7 +154,7 @@ export function ContactPage() {
           delay={0.15}
           className="rounded-3xl border border-line bg-white p-8"
         >
-          {isSubmitted ? (
+          {emailStatus === "sent" ? (
             <motion.div
               className="flex flex-col items-center gap-4 py-12 text-center"
               initial={{ opacity: 0, scale: 0.92 }}
@@ -92,12 +164,7 @@ export function ContactPage() {
               <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 18,
-                  delay: 0.15,
-                }}
+                transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 }}
               >
                 <CheckCircle2 className="h-10 w-10 text-emerald-500" />
               </motion.span>
@@ -107,12 +174,12 @@ export function ContactPage() {
               <p className="max-w-sm text-sm text-stone">
                 Un conseiller PRIBA vous recontactera très prochainement.
               </p>
-              <Button variant="ghost" onClick={() => setIsSubmitted(false)}>
+              <Button variant="ghost" onClick={() => setEmailStatus("idle")}>
                 Envoyer un autre message
               </Button>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+            <form onSubmit={handleEmailSubmit} className="space-y-5" noValidate>
               <div>
                 <label htmlFor="fullName" className="text-sm font-medium text-navy">
                   Nom complet
@@ -159,6 +226,70 @@ export function ContactPage() {
                 </div>
               </div>
 
+              <div className="grid gap-5 sm:grid-cols-3">
+                <div>
+                  <label htmlFor="residence" className="text-sm font-medium text-navy">
+                    Résidence (optionnel)
+                  </label>
+                  <select
+                    id="residence"
+                    value={values.residenceSlug}
+                    onChange={(event) => handleResidenceChange(event.target.value)}
+                    className="mt-2 w-full rounded-xl border border-line bg-ivory-soft px-4 py-3 text-sm text-navy focus:outline-none focus-visible:outline-2 focus-visible:outline-gold"
+                  >
+                    <option value="">Peu importe</option>
+                    {residences.map((residence) => (
+                      <option key={residence.slug} value={residence.slug}>
+                        {residence.nom_projet}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="bloc" className="text-sm font-medium text-navy">
+                    Bloc (optionnel)
+                  </label>
+                  <select
+                    id="bloc"
+                    value={values.bloc}
+                    onChange={(event) => handleBlocChange(event.target.value)}
+                    disabled={blocOptions.length === 0}
+                    className="mt-2 w-full rounded-xl border border-line bg-ivory-soft px-4 py-3 text-sm text-navy focus:outline-none focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50"
+                  >
+                    <option value="">Peu importe</option>
+                    {blocOptions.map((bloc) => (
+                      <option key={bloc} value={bloc}>
+                        {bloc}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="bien" className="text-sm font-medium text-navy">
+                    Bien souhaité (optionnel)
+                  </label>
+                  <select
+                    id="bien"
+                    value={selectedBienValue}
+                    onChange={(event) => {
+                      const option = bienOptions.find(
+                        (item) => item.value === event.target.value,
+                      );
+                      handleBienChange(event.target.value, option?.label ?? "");
+                    }}
+                    disabled={bienOptions.length === 0}
+                    className="mt-2 w-full rounded-xl border border-line bg-ivory-soft px-4 py-3 text-sm text-navy focus:outline-none focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50"
+                  >
+                    <option value="">Peu importe</option>
+                    {bienOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
               <div>
                 <label htmlFor="message" className="text-sm font-medium text-navy">
                   Votre message
@@ -175,12 +306,31 @@ export function ContactPage() {
                 )}
               </div>
 
-              <Button type="submit" size="lg" variant="secondary" className="w-full">
-                Envoyer ma demande
-              </Button>
-              <p className="text-center text-xs text-stone">
-                Version de démonstration — aucun e-mail n'est réellement envoyé.
-              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button
+                  type="submit"
+                  size="lg"
+                  variant="secondary"
+                  className="flex-1"
+                  disabled={emailStatus === "sending"}
+                >
+                  {emailStatus === "sending" ? "Envoi…" : "Envoyer par e-mail"}
+                </Button>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="ghost"
+                  className="flex-1"
+                  onClick={handleWhatsAppClick}
+                >
+                  Envoyer sur WhatsApp
+                </Button>
+              </div>
+              {emailStatus === "error" && (
+                <p className="text-center text-xs text-red-600">
+                  L'envoi par e-mail a échoué. Réessayez ou utilisez le bouton WhatsApp.
+                </p>
+              )}
             </form>
           )}
         </Reveal>

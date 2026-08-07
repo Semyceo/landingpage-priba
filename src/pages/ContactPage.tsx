@@ -18,6 +18,10 @@ const EMPTY_FORM: ContactFormValues = {
   email: "",
   phone: "",
   message: "",
+  residenceSlug: "",
+  residenceLabel: "",
+  bloc: "",
+  bienLabel: "",
 };
 
 export function ContactPage() {

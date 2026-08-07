@@ -3,6 +3,10 @@ export interface ContactFormValues {
   email: string;
   phone: string;
   message: string;
+  residenceSlug: string;
+  residenceLabel: string;
+  bloc: string;
+  bienLabel: string;
 }
 
 export type ContactFormErrors = Partial<Record<keyof ContactFormValues, string>>;

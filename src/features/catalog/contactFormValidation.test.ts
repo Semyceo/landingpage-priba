@@ -6,6 +6,10 @@ const validValues = {
   email: "amine@example.com",
   phone: "29 214 560",
   message: "Je souhaite visiter la résidence HEDI 3 ce week-end.",
+  residenceSlug: "",
+  residenceLabel: "",
+  bloc: "",
+  bienLabel: "",
 };
 
 describe("validateContactForm", () => {

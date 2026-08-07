@@ -7,6 +7,9 @@ const envSchema = z.object({
   VITE_SUPABASE_ANON_KEY: z.string().min(20, {
     message: "VITE_SUPABASE_ANON_KEY est manquante ou invalide.",
   }),
+  VITE_QUOTE_API_URL: z.string().url({
+    message: "VITE_QUOTE_API_URL doit être une URL valide vers l'API de devis.",
+  }),
 });
 
 function loadEnv() {

@@ -11,6 +11,20 @@
 export type MediaKind = "photo" | "plan" | "virtual_tour";
 export type TourType = "panorama" | "embed";
 
+export interface FiltersConfig {
+  showPrice: boolean;
+  floorFilter: boolean;
+  typeFilter: boolean;
+  surfaceSort: boolean;
+}
+
+export const DEFAULT_FILTERS_CONFIG: FiltersConfig = {
+  showPrice: true,
+  floorFilter: true,
+  typeFilter: true,
+  surfaceSort: true,
+};
+
 export interface PribaSiteProjectRow {
   id: string;
   immeuble_id: string;
@@ -20,6 +34,7 @@ export interface PribaSiteProjectRow {
   highlights: string[];
   is_published: boolean;
   display_order: number;
+  filters_config: FiltersConfig;
   created_at: string;
   updated_at: string;
   created_by: string | null;
@@ -89,6 +104,7 @@ export interface PribaSiteCatalogImmeubleRow {
   description: string;
   highlights: string[];
   display_order: number;
+  filters_config: FiltersConfig;
   cover_image_url: string | null;
   cover_image_alt: string | null;
 }

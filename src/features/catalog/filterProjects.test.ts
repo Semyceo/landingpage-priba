@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { filterProjectsBySearch } from "./filterProjects";
 import type { PribaSiteCatalogImmeubleRow } from "@/types/database";
+import { DEFAULT_FILTERS_CONFIG } from "@/types/database";
 
 function makeProject(
   overrides: Partial<PribaSiteCatalogImmeubleRow>,
@@ -22,6 +23,7 @@ function makeProject(
     description: "",
     highlights: [],
     display_order: 1,
+    filters_config: DEFAULT_FILTERS_CONFIG,
     cover_image_url: null,
     cover_image_alt: null,
     ...overrides,

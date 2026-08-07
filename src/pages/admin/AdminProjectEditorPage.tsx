@@ -16,6 +16,7 @@ import {
 } from "@/features/admin/validators";
 import { LoadingState, ErrorState } from "@/components/ui/StateViews";
 import type {
+  FiltersConfig,
   MediaKind,
   PribaSiteMediaRow,
   PribaSiteProjectRow,
@@ -159,9 +160,16 @@ function ProjectDetailsForm({
     project.highlights.join("\n"),
   );
   const [isPublished, setIsPublished] = useState(project.is_published);
+  const [filtersConfig, setFiltersConfig] = useState<FiltersConfig>(
+    project.filters_config,
+  );
   const [isSaving, setIsSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  function toggleFilter(key: keyof FiltersConfig) {
+    setFiltersConfig((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -185,6 +193,7 @@ function ProjectDetailsForm({
           .map((line) => line.trim())
           .filter(Boolean),
         is_published: isPublished,
+        filters_config: filtersConfig,
       });
       onSaved(updated);
       setSuccessMessage("Fiche enregistrée avec succès.");
@@ -262,6 +271,36 @@ function ProjectDetailsForm({
           onChange={(event) => setHighlightsText(event.target.value)}
           className="mt-2 w-full rounded-xl border border-line bg-ivory-soft px-4 py-2.5 text-sm text-navy"
         />
+      </div>
+
+      <div>
+        <p className="text-sm font-medium text-navy">Filtres visiteurs</p>
+        <p className="mt-1 text-xs text-stone">
+          Contrôle ce que les visiteurs peuvent voir/filtrer sur la fiche de ce projet.
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {(
+            [
+              { key: "showPrice", label: "Afficher les prix" },
+              { key: "floorFilter", label: "Filtre par étage" },
+              { key: "typeFilter", label: "Filtre par type (S+1, S+2…)" },
+              { key: "surfaceSort", label: "Tri par surface" },
+            ] as { key: keyof FiltersConfig; label: string }[]
+          ).map(({ key, label }) => (
+            <label
+              key={key}
+              className="inline-flex items-center gap-2 text-sm text-stone"
+            >
+              <input
+                type="checkbox"
+                checked={filtersConfig[key]}
+                onChange={() => toggleFilter(key)}
+                className="h-4 w-4 rounded border-line text-gold focus:ring-gold"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
       </div>
 
       {formError && <p className="text-sm text-red-600">{formError}</p>}

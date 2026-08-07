@@ -227,7 +227,7 @@ export function ProjectDetailPage() {
             />
           </Reveal>
           <Reveal delay={0.15} amount={0.1} className="mt-10">
-            <UnitsTable units={units} />
+            <UnitsTable units={units} filtersConfig={project.filters_config} />
           </Reveal>
         </Container>
       </section>

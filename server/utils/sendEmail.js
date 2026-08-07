@@ -25,6 +25,6 @@ function buildTransport() {
 export async function sendEmail(mailOptions) {
   const transporter = buildTransport();
   const fromAddress =
-    process.env.SMTP_USER ?? process.env.GMAIL_USER ?? undefined;
+    process.env.SMTP_USER || process.env.GMAIL_USER || undefined;
   return transporter.sendMail({ from: fromAddress, ...mailOptions });
 }

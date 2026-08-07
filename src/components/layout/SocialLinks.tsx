@@ -1,3 +1,5 @@
+import { PRIBA_WHATSAPP_NUMBER } from "@/features/catalog/buildWhatsAppMessage";
+
 const SOCIAL_LINKS = [
   {
     name: "Facebook",
@@ -21,7 +23,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "WhatsApp",
-    href: "https://wa.me/21629214560",
+    href: `https://wa.me/${PRIBA_WHATSAPP_NUMBER}`,
     bg: "#25D366",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white" aria-hidden="true">

@@ -447,7 +447,7 @@ function MediaManager({
         <button
           type="submit"
           disabled={isUploading}
-          className="inline-flex items-center gap-2 self-start rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-navy hover:bg-gold-light disabled:opacity-60 sm:col-span-2"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ivory hover:bg-gold-light disabled:opacity-60 sm:col-span-2"
         >
           <ImagePlus className="h-4 w-4" />
           {isUploading ? "Envoi…" : "Ajouter"}
@@ -652,7 +652,7 @@ function VirtualTourManager({
         <button
           type="submit"
           disabled={isSaving}
-          className="rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-navy hover:bg-gold-light disabled:opacity-60"
+          className="rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ivory hover:bg-gold-light disabled:opacity-60"
         >
           {isSaving ? "Enregistrement…" : "Ajouter la visite virtuelle"}
         </button>

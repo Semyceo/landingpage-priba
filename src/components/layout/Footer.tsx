@@ -25,7 +25,7 @@ export function Footer() {
           </StaggerItem>
 
           <StaggerItem>
-            <p className="text-sm font-semibold uppercase tracking-wider text-gold">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-soft">
               Navigation
             </p>
             <ul className="mt-4 space-y-3 text-sm text-ivory/70">
@@ -48,7 +48,7 @@ export function Footer() {
           </StaggerItem>
 
           <StaggerItem>
-            <p className="text-sm font-semibold uppercase tracking-wider text-gold">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-soft">
               Contact
             </p>
             <ul className="mt-4 space-y-3 text-sm text-ivory/70">
@@ -76,18 +76,18 @@ export function Footer() {
           <div className="overflow-hidden rounded-2xl border border-ivory/10">
             <iframe
               title="Localisation PRIBA"
-              src="https://www.google.com/maps?q=8+Rue+des+Min%C3%A9raux%2C+2035+Tunis%2C+Tunisie&output=embed"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-64 w-full border-0"
             />
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-gold">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gold-soft">
               Suivez-nous
             </p>
             <p className="mt-3 max-w-xs text-sm text-ivory/70">
-              8 Rue des Minéraux, 2035 Tunis, Tunisie
+              {contact.address}
             </p>
             <SocialLinks className="mt-5 flex gap-3" />
           </div>

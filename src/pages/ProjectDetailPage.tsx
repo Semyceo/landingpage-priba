@@ -18,6 +18,7 @@ import { PlansGrid } from "@/features/catalog/components/PlansGrid";
 import { UnitsTable } from "@/features/catalog/components/UnitsTable";
 import { VirtualTourViewer } from "@/features/catalog/components/VirtualTourViewer";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { DEFAULT_FILTERS_CONFIG } from "@/types/database";
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -227,7 +228,10 @@ export function ProjectDetailPage() {
             />
           </Reveal>
           <Reveal delay={0.15} amount={0.1} className="mt-10">
-            <UnitsTable units={units} filtersConfig={project.filters_config} />
+            <UnitsTable
+              units={units}
+              filtersConfig={project.filters_config ?? DEFAULT_FILTERS_CONFIG}
+            />
           </Reveal>
         </Container>
       </section>

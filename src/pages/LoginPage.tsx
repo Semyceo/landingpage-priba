@@ -88,7 +88,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Connexion…" : "Se connecter"}
           </button>

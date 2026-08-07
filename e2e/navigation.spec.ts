@@ -32,7 +32,10 @@ test.describe("Navigation publique", () => {
     await expect(page.getByLabel("Nom complet")).toBeVisible();
     await expect(page.getByLabel("E-mail")).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Envoyer ma demande" }),
+      page.getByRole("button", { name: "Envoyer par e-mail" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Envoyer sur WhatsApp" }),
     ).toBeVisible();
   });
 

@@ -107,7 +107,7 @@ export function HomePage() {
             >
               <motion.p
                 variants={fadeUpVariants}
-                className="flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.25em] text-gold"
+                className="flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.25em] text-gold-soft"
               >
                 <motion.span
                   variants={drawLineVariants}
@@ -149,7 +149,7 @@ export function HomePage() {
                   to="/contact"
                   size="lg"
                   variant="ghost"
-                  className="border-ivory/40 text-ivory hover:border-gold hover:text-gold"
+                  className="border-ivory/40 text-ivory hover:border-gold hover:text-gold-soft"
                 >
                   Nous contacter
                 </Button>
@@ -322,7 +322,7 @@ export function HomePage() {
                 to="/contact"
                 size="lg"
                 variant="ghost"
-                className="border-ivory/40 text-ivory hover:border-gold hover:text-gold"
+                className="border-ivory/40 text-ivory hover:border-gold hover:text-gold-soft"
               >
                 Demander un rendez-vous
               </Button>

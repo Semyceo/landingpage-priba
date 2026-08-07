@@ -102,6 +102,11 @@ export function ContactPage() {
     event.preventDefault();
     if (!runValidation()) return;
 
+    if (!env.VITE_QUOTE_API_URL) {
+      setEmailStatus("error");
+      return;
+    }
+
     setEmailStatus("sending");
     try {
       const response = await fetch(`${env.VITE_QUOTE_API_URL}/api/quote-request`, {
@@ -321,7 +326,7 @@ export function ContactPage() {
                   size="lg"
                   variant="secondary"
                   className="flex-1"
-                  disabled={emailStatus === "sending"}
+                  disabled={!env.VITE_QUOTE_API_URL || emailStatus === "sending"}
                 >
                   {emailStatus === "sending" ? "Envoi…" : "Envoyer par e-mail"}
                 </Button>
@@ -335,7 +340,13 @@ export function ContactPage() {
                   Envoyer sur WhatsApp
                 </Button>
               </div>
-              {emailStatus === "error" && (
+              {!env.VITE_QUOTE_API_URL && (
+                <p className="text-center text-xs text-stone">
+                  L'envoi par e-mail est momentanément indisponible. Utilisez le bouton
+                  WhatsApp pour nous contacter.
+                </p>
+              )}
+              {env.VITE_QUOTE_API_URL && emailStatus === "error" && (
                 <p className="text-center text-xs text-red-600">
                   L'envoi par e-mail a échoué. Réessayez ou utilisez le bouton WhatsApp.
                 </p>

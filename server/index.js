@@ -7,6 +7,11 @@ import { sendEmail } from "./utils/sendEmail.js";
 import { quoteRequestEmail } from "./utils/mailTemplates.js";
 
 const app = express();
+// Trust exactly one hop (the Render/PaaS reverse proxy) so express-rate-limit
+// reads the real client IP from X-Forwarded-For instead of the proxy's IP for
+// every request. Using `true` here would let a client spoof X-Forwarded-For
+// and bypass the rate limiter entirely, so we use the numeric hop-count form.
+app.set("trust proxy", 1);
 app.use(express.json());
 
 const allowedOrigin = process.env.ALLOWED_ORIGIN;

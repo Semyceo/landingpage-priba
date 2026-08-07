@@ -8,7 +8,16 @@ import { quoteRequestEmail } from "./utils/mailTemplates.js";
 
 const app = express();
 app.use(express.json());
-app.use(cors({ origin: process.env.ALLOWED_ORIGIN }));
+
+const allowedOrigin = process.env.ALLOWED_ORIGIN;
+if (!allowedOrigin) {
+  console.error(
+    "ALLOWED_ORIGIN is not configured — refusing to start with an open CORS policy.",
+  );
+  process.exit(1);
+}
+
+app.use(cors({ origin: allowedOrigin }));
 
 const quoteRequestLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,

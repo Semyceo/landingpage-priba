@@ -314,9 +314,6 @@ export function HomePage() {
           </Reveal>
           <Reveal delay={0.3}>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button as="link" to="/projets" size="lg" variant="secondary">
-                Explorer le catalogue
-              </Button>
               <Button
                 as="link"
                 to="/contact"

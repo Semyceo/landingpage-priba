@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { sendEmail } from "./utils/sendEmail.js";
 import { quoteRequestEmail } from "./utils/mailTemplates.js";
+import { parseAllowedOrigins } from "./utils/allowedOrigins.js";
 
 const app = express();
 // Trust exactly one hop (the Render/PaaS reverse proxy) so express-rate-limit
@@ -14,15 +15,15 @@ const app = express();
 app.set("trust proxy", 1);
 app.use(express.json());
 
-const allowedOrigin = process.env.ALLOWED_ORIGIN;
-if (!allowedOrigin) {
+const allowedOrigins = parseAllowedOrigins(process.env.ALLOWED_ORIGIN);
+if (allowedOrigins.length === 0) {
   console.error(
     "ALLOWED_ORIGIN is not configured — refusing to start with an open CORS policy.",
   );
   process.exit(1);
 }
 
-app.use(cors({ origin: allowedOrigin }));
+app.use(cors({ origin: allowedOrigins }));
 
 const quoteRequestLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,

@@ -18,6 +18,12 @@ import {
 } from "@/features/catalog/contactFormValidation";
 import type { PribaSiteCatalogImmeubleRow } from "@/types/database";
 import type { ProjectUnits } from "@/features/catalog/api/catalogService";
+import { Seo } from "@/components/seo/Seo";
+import {
+  buildBreadcrumbList,
+  buildContactPage,
+  buildGraph,
+} from "@/lib/seo/structuredData";
 
 const EMPTY_FORM: ContactFormValues = {
   fullName: "",
@@ -136,6 +142,18 @@ export function ContactPage() {
 
   return (
     <div className="py-20 sm:py-24">
+      <Seo
+        title="Contact & demande de devis"
+        description="Contactez PRIBA pour organiser une visite, demander un devis ou réserver un appartement, une place de parking ou un cellier dans l'une de nos résidences en Tunisie."
+        path="/contact"
+        jsonLd={buildGraph([
+          buildBreadcrumbList([
+            { name: "Accueil", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+          buildContactPage(contact),
+        ])}
+      />
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <Reveal immediate>
           <SectionHeading
@@ -154,7 +172,9 @@ export function ContactPage() {
             )}
             <p className="flex items-center gap-3">
               <Mail className="h-5 w-5 text-gold" aria-hidden="true" />
-              {contact.email}
+              <a href={`mailto:${contact.email}`} className="hover:text-navy">
+                {contact.email}
+              </a>
             </p>
             <p className="flex items-center gap-3">
               <MapPin className="h-5 w-5 text-gold" aria-hidden="true" />

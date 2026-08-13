@@ -18,7 +18,10 @@ export function ProjectCard({
           <img
             src={project.cover_image_url}
             alt={project.cover_image_alt ?? project.nom_projet}
+            width={1200}
+            height={900}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
           />
         ) : (

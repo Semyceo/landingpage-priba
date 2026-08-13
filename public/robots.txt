@@ -1,0 +1,37 @@
+# robots.txt — PRIBA, Promotion Immobilière Ben Ayed
+# Remplacer le domaine ci-dessous si le site est publié ailleurs que priba.tn.
+
+User-agent: *
+Allow: /
+# Espaces privés : aucune valeur d'indexation, et ils exigent une session.
+Disallow: /admin
+Disallow: /login
+
+# Les moteurs de réponse (AI Overviews, ChatGPT, Perplexity, Claude) sont une
+# source de visibilité pour un promoteur : ils sont explicitement autorisés.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Crawler d'entraînement très agressif, sans retour en trafic.
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://priba.tn/sitemap.xml

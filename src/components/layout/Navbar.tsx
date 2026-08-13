@@ -44,8 +44,11 @@ export function Navbar() {
           onClick={() => setIsOpen(false)}
         >
           <img
-            src="/logo-priba.png"
+            src="/logo-priba.svg"
             alt="PRIBA Promotion Immobilière Ben Ayed"
+            width={252}
+            height={110}
+            fetchPriority="high"
             className={cn(
               "w-auto transition-[height] duration-300 ease-out",
               isScrolled ? "h-9" : "h-11",

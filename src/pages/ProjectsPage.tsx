@@ -7,6 +7,12 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useProjects } from "@/features/catalog/hooks/useProjects";
 import { ProjectCard } from "@/features/catalog/components/ProjectCard";
 import { filterProjectsBySearch } from "@/features/catalog/filterProjects";
+import { Seo } from "@/components/seo/Seo";
+import {
+  buildBreadcrumbList,
+  buildGraph,
+  buildProjectListItems,
+} from "@/lib/seo/structuredData";
 
 export function ProjectsPage() {
   const { projects, isLoading, error } = useProjects();
@@ -19,6 +25,18 @@ export function ProjectsPage() {
 
   return (
     <div className="py-20 sm:py-24">
+      <Seo
+        title="Nos projets immobiliers en Tunisie"
+        description="Toutes les résidences PRIBA en cours de commercialisation en Tunisie : appartements neufs, places de parking et celliers, avec plans et disponibilités."
+        path="/projets"
+        jsonLd={buildGraph([
+          buildBreadcrumbList([
+            { name: "Accueil", path: "/" },
+            { name: "Nos projets", path: "/projets" },
+          ]),
+          projects.length > 0 ? buildProjectListItems(projects) : undefined,
+        ])}
+      />
       <Container>
         <Reveal immediate>
           <SectionHeading

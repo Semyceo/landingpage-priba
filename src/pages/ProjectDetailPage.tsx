@@ -19,6 +19,12 @@ import { UnitsTable } from "@/features/catalog/components/UnitsTable";
 import { VirtualTourViewer } from "@/features/catalog/components/VirtualTourViewer";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { DEFAULT_FILTERS_CONFIG } from "@/types/database";
+import { Seo } from "@/components/seo/Seo";
+import {
+  buildBreadcrumbList,
+  buildGraph,
+  buildResidence,
+} from "@/lib/seo/structuredData";
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -44,9 +50,38 @@ export function ProjectDetailPage() {
   const photos = media.filter((item) => item.kind === "photo");
   const plans = media.filter((item) => item.kind === "plan");
   const tours = media.filter((item) => item.kind === "virtual_tour");
+  const availableUnits =
+    units.appartements.length + units.parkings.length + units.celliers.length;
+
+  const metaDescription = [
+    project.headline,
+    project.adresse ? `Résidence PRIBA à ${project.adresse}.` : null,
+    project.description,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div>
+      <Seo
+        title={`${project.nom_projet} — Résidence PRIBA`}
+        description={
+          metaDescription ||
+          `Découvrez ${project.nom_projet}, une résidence PRIBA en Tunisie : appartements, parkings et celliers disponibles.`
+        }
+        path={`/projets/${project.slug}`}
+        type="article"
+        image={project.cover_image_url ?? undefined}
+        imageAlt={project.cover_image_alt ?? project.nom_projet}
+        jsonLd={buildGraph([
+          buildBreadcrumbList([
+            { name: "Accueil", path: "/" },
+            { name: "Nos projets", path: "/projets" },
+            { name: project.nom_projet, path: `/projets/${project.slug}` },
+          ]),
+          buildResidence(project, { numberOfUnits: availableUnits }),
+        ])}
+      />
       <section className="relative overflow-hidden bg-navy text-ivory">
         {project.cover_image_url && (
           <>
@@ -54,6 +89,8 @@ export function ProjectDetailPage() {
               src={project.cover_image_url}
               alt=""
               aria-hidden="true"
+              fetchPriority="high"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover opacity-35"
               initial={{ scale: 1.12 }}
               animate={{ scale: 1 }}

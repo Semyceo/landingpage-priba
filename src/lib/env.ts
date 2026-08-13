@@ -13,6 +13,13 @@ const envSchema = z.object({
       message: "VITE_QUOTE_API_URL doit être une URL valide vers l'API de devis.",
     })
     .optional(),
+  VITE_SITE_URL: z
+    .string()
+    .url({
+      message:
+        "VITE_SITE_URL doit être l'URL absolue du site publié (ex. https://priba.tn).",
+    })
+    .optional(),
 });
 
 function loadEnv() {

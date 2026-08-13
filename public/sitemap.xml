@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Repli statique : ne contient que les pages fixes. À chaque build,
+  scripts/generate-sitemap.mjs réécrit dist/sitemap.xml en y ajoutant les fiches
+  projet publiées dans Supabase. Si Supabase est injoignable, c'est ce fichier
+  qui est déployé.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://priba.tn/</loc>
+  </url>
+  <url>
+    <loc>https://priba.tn/projets</loc>
+  </url>
+  <url>
+    <loc>https://priba.tn/contact</loc>
+  </url>
+</urlset>

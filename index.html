@@ -2,21 +2,137 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Ces métadonnées sont le repli servi tel quel dans le HTML initial : elles
+      couvrent les robots qui n'exécutent pas JavaScript (aperçus Facebook,
+      WhatsApp, LinkedIn…). L'attribut data-seo-fallback les désigne au
+      composant <Seo>, qui les retire une fois ses propres balises montées —
+      sinon la page publierait deux canonical et deux descriptions.
+    -->
+    <title data-seo-fallback>PRIBA — Promoteur immobilier en Tunisie depuis 1989</title>
     <meta
+      data-seo-fallback
       name="description"
-      content="PRIBA — Promotion Immobilière Ben Ayed. Depuis 1989, des résidences haut standing en Tunisie : appartements, parkings et celliers, du plan à la remise des clés."
+      content="PRIBA, Promotion Immobilière Ben Ayed. Depuis 1989, des résidences haut standing en Tunisie : appartements, parkings et celliers, du plan à la remise des clés."
     />
-    <meta name="theme-color" content="#1A1A1A" />
+    <meta
+      data-seo-fallback
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link data-seo-fallback rel="canonical" href="https://priba.tn/" />
+
+    <meta data-seo-fallback property="og:type" content="website" />
+    <meta
+      data-seo-fallback
+      property="og:site_name"
+      content="PRIBA — Promotion Immobilière Ben Ayed"
+    />
+    <meta data-seo-fallback property="og:locale" content="fr_TN" />
+    <meta
+      data-seo-fallback
+      property="og:title"
+      content="PRIBA — Promoteur immobilier en Tunisie depuis 1989"
+    />
+    <meta
+      data-seo-fallback
+      property="og:description"
+      content="Depuis 1989, des résidences haut standing en Tunisie : appartements, parkings et celliers, du plan à la remise des clés."
+    />
+    <meta data-seo-fallback property="og:url" content="https://priba.tn/" />
+    <meta
+      data-seo-fallback
+      property="og:image"
+      content="https://priba.tn/og-image.png"
+    />
+    <meta
+      data-seo-fallback
+      property="og:image:alt"
+      content="PRIBA — Promotion Immobilière Ben Ayed"
+    />
+    <meta data-seo-fallback property="og:image:width" content="1200" />
+    <meta data-seo-fallback property="og:image:height" content="630" />
+
+    <meta data-seo-fallback name="twitter:card" content="summary_large_image" />
+    <meta
+      data-seo-fallback
+      name="twitter:title"
+      content="PRIBA — Promoteur immobilier en Tunisie depuis 1989"
+    />
+    <meta
+      data-seo-fallback
+      name="twitter:description"
+      content="Depuis 1989, des résidences haut standing en Tunisie : appartements, parkings et celliers, du plan à la remise des clés."
+    />
+    <meta
+      data-seo-fallback
+      name="twitter:image"
+      content="https://priba.tn/og-image.png"
+    />
+
+    <!-- Icônes : le SVG est privilégié par les navigateurs modernes (et suit le
+         thème clair/sombre), le .ico reste le repli attendu par les crawlers. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta name="apple-mobile-web-app-title" content="PRIBA" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>PRIBA — Promotion Immobilière Ben Ayed</title>
+
+    <!--
+      Entité PRIBA en dur dans le HTML initial : les données structurées
+      injectées en JavaScript sont traitées avec retard (cf. guidance Google),
+      alors qu'un promoteur immobilier a tout intérêt à voir son entité
+      reconnue dès le premier passage du robot.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "RealEstateAgent"],
+            "@id": "https://priba.tn/#organization",
+            "name": "PRIBA",
+            "legalName": "PRIBA — Promotion Immobilière Ben Ayed",
+            "alternateName": "Promotion Immobilière Ben Ayed",
+            "url": "https://priba.tn/",
+            "description": "Promoteur immobilier en Tunisie depuis 1989 : résidences haut standing, appartements, parkings et celliers, du plan à la remise des clés.",
+            "foundingDate": "1989",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://priba.tn/logo-priba.png",
+              "caption": "PRIBA — Promotion Immobilière Ben Ayed"
+            },
+            "image": "https://priba.tn/og-image.png",
+            "email": "priba.tn@gmail.com",
+            "areaServed": { "@type": "Country", "name": "Tunisie" },
+            "knowsLanguage": ["fr", "ar"],
+            "sameAs": [
+              "https://www.facebook.com/PRIBA.Promoteur.Immobilier/",
+              "https://www.instagram.com/benayedpriba",
+              "https://wa.me/21629214560"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://priba.tn/#website",
+            "url": "https://priba.tn/",
+            "name": "PRIBA — Promotion Immobilière Ben Ayed",
+            "inLanguage": "fr-TN",
+            "publisher": { "@id": "https://priba.tn/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

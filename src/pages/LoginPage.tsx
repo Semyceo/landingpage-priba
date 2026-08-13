@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from "react-router";
 import { Lock } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { useAuth } from "@/features/auth/AuthContext";
+import { Seo } from "@/components/seo/Seo";
 
 export function LoginPage() {
   const { session, isStaff, isLoading, signIn } = useAuth();
@@ -38,6 +39,12 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-navy px-6">
+      <Seo
+        title="Espace PRIBA"
+        description="Accès réservé à l'équipe PRIBA."
+        path="/login"
+        noindex
+      />
       <Container className="flex max-w-md flex-col gap-8 rounded-3xl border border-ivory/10 bg-navy-deep/60 p-10 text-ivory">
         <div className="flex flex-col items-center gap-3 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/20 text-gold">

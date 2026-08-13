@@ -25,10 +25,18 @@ import { useProjects } from "@/features/catalog/hooks/useProjects";
 import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
 import {
   getCompanyStorySettings,
+  getContactSettings,
   getHeroSettings,
   getStatsSettings,
 } from "@/features/catalog/settingsTypes";
 import { ProjectCard } from "@/features/catalog/components/ProjectCard";
+import { Seo } from "@/components/seo/Seo";
+import {
+  buildGraph,
+  buildOrganization,
+  buildProjectListItems,
+  buildWebSite,
+} from "@/lib/seo/structuredData";
 
 const ENGAGEMENTS = [
   {
@@ -59,6 +67,7 @@ export function HomePage() {
   const hero = getHeroSettings(settings);
   const story = getCompanyStorySettings(settings);
   const stats = getStatsSettings(settings);
+  const contact = getContactSettings(settings);
   const featuredProjects = projects.slice(0, 3);
 
   const heroRef = useRef<HTMLElement>(null);
@@ -72,6 +81,18 @@ export function HomePage() {
 
   return (
     <div>
+      <Seo
+        title="PRIBA — Promoteur immobilier en Tunisie depuis 1989"
+        description="PRIBA conçoit et livre des résidences haut standing en Tunisie depuis 1989 : appartements, places de parking et celliers, du plan à la remise des clés."
+        path="/"
+        jsonLd={buildGraph([
+          buildOrganization(contact),
+          buildWebSite(),
+          featuredProjects.length > 0
+            ? buildProjectListItems(featuredProjects)
+            : undefined,
+        ])}
+      />
       <section
         ref={heroRef}
         className="relative overflow-hidden bg-navy text-ivory"
@@ -84,6 +105,10 @@ export function HomePage() {
             src="/demo-media/hedi-3/facade-hero.jpg"
             alt=""
             aria-hidden="true"
+            width={1920}
+            height={1434}
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full scale-[1.06] object-cover opacity-40"
             initial={{ scale: 1.18 }}
             animate={{ scale: 1.06 }}
@@ -190,7 +215,10 @@ export function HomePage() {
               <img
                 src="/demo-media/hedi-3/lobby.jpg"
                 alt="Hall d'entrée d'une résidence PRIBA"
+                width={1920}
+                height={1434}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full scale-110 object-cover"
               />
             </Parallax>

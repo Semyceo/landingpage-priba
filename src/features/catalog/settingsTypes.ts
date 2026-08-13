@@ -38,7 +38,7 @@ const DEFAULT_STATS: StatItem[] = [];
 
 const DEFAULT_CONTACT: ContactSettings = {
   phone: "",
-  email: "contact@priba.tn",
+  email: "priba.tn@gmail.com",
   address: "Tunis, Tunisie",
 };
 

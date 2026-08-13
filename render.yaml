@@ -20,15 +20,34 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      # HTTPS forcé côté navigateur : l'audit technique SEO attend HSTS en plus
+      # de la redirection serveur.
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=63072000; includeSubDomains
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+      # Le sitemap est régénéré à chaque build : il ne doit pas être servi
+      # depuis un cache long.
+      - path: /sitemap.xml
+        name: Cache-Control
+        value: public, max-age=3600
+      - path: /robots.txt
+        name: Cache-Control
+        value: public, max-age=3600
     envVars:
       - key: VITE_SUPABASE_URL
         sync: false
       - key: VITE_SUPABASE_ANON_KEY
         sync: false
       - key: VITE_QUOTE_API_URL
+        sync: false
+      # Domaine canonique : alimente canonical, Open Graph, JSON-LD et sitemap.
+      - key: VITE_SITE_URL
         sync: false
 
   - type: web

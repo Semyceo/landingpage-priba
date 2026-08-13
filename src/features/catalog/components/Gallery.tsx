@@ -48,7 +48,10 @@ export function Gallery({ photos }: { photos: PribaSiteMediaRow[] }) {
             <img
               src={mediaUrl(photo)}
               alt={photo.alt_text}
+              width={1200}
+              height={900}
               loading="lazy"
+              decoding="async"
               className="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
           </button>

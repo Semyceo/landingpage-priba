@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HomepageImageSlot } from "./HomepageImageSlot";
@@ -41,9 +41,10 @@ describe("HomepageImageSlot", () => {
 
     const img = screen.getByRole("img", { name: "Façade" });
     expect(img).toHaveAttribute("src", "/demo-media/hedi-3/facade-hero.jpg");
+    expect(screen.getByLabelText(/changer la photo/i)).toBeInTheDocument();
   });
 
-  it("replaces the photo and reports the new storage_path without keeping the demo URL", async () => {
+  it("uploads as soon as a photo is chosen, without a second confirm click", async () => {
     const user = userEvent.setup();
     replaceHomepageImage.mockResolvedValue("homepage/uuid-nouvelle.jpg");
     const onReplaced = vi.fn();
@@ -57,19 +58,20 @@ describe("HomepageImageSlot", () => {
     );
 
     const file = new File(["photo"], "nouvelle.jpg", { type: "image/jpeg" });
-    await user.upload(screen.getByLabelText("Nouveau fichier"), file);
-    await user.click(screen.getByRole("button", { name: /remplacer/i }));
+    await user.upload(screen.getByLabelText(/changer la photo/i), file);
 
-    expect(replaceHomepageImage).toHaveBeenCalledWith(null, file);
+    await waitFor(() => {
+      expect(replaceHomepageImage).toHaveBeenCalledWith(null, file);
+    });
     expect(onReplaced).toHaveBeenCalledWith({
       storage_path: "homepage/uuid-nouvelle.jpg",
       external_url: null,
       alt: "Façade",
     });
+    expect(screen.queryByRole("button", { name: /^remplacer$/i })).not.toBeInTheDocument();
   });
 
   it("rejects a PDF before calling storage", async () => {
-    const user = userEvent.setup();
     const onReplaced = vi.fn();
 
     render(
@@ -81,12 +83,12 @@ describe("HomepageImageSlot", () => {
     );
 
     const file = new File(["pdf"], "plan.pdf", { type: "application/pdf" });
-    const input = screen.getByLabelText("Nouveau fichier");
-    fireEvent.change(input, { target: { files: [file] } });
-    await user.click(screen.getByRole("button", { name: /remplacer/i }));
+    fireEvent.change(screen.getByLabelText(/changer la photo/i), {
+      target: { files: [file] },
+    });
 
     expect(replaceHomepageImage).not.toHaveBeenCalled();
     expect(onReplaced).not.toHaveBeenCalled();
-    expect(screen.getByText(/JPEG, PNG ou WebP/i)).toBeInTheDocument();
+    expect(screen.getByText(/Format non autorisé/i)).toBeInTheDocument();
   });
 });

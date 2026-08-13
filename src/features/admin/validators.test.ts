@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_MEDIA_FILE_SIZE_BYTES,
   isAllowedVirtualTourEmbedUrl,
+  validateHomepageImageFile,
   validateMediaFile,
   validateSlug,
   validateVirtualTourInput,
@@ -44,6 +45,23 @@ describe("validateMediaFile", () => {
   it("rejects an empty file", () => {
     const file = makeFile("empty.jpg", "image/jpeg", 0);
     expect(validateMediaFile(file)).toMatch(/vide/i);
+  });
+});
+
+describe("validateHomepageImageFile", () => {
+  it("accepts a JPEG photo", () => {
+    const file = makeFile("hero.jpg", "image/jpeg", 1024);
+    expect(validateHomepageImageFile(file)).toBeNull();
+  });
+
+  it("rejects a PDF — homepage slots are photos only", () => {
+    const file = makeFile("plan.pdf", "application/pdf", 2048);
+    expect(validateHomepageImageFile(file)).toMatch(/JPEG, PNG ou WebP/i);
+  });
+
+  it("rejects an empty file", () => {
+    const file = makeFile("empty.jpg", "image/jpeg", 0);
+    expect(validateHomepageImageFile(file)).toMatch(/vide/i);
   });
 });
 

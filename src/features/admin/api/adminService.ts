@@ -252,6 +252,17 @@ export function createAdminService(client: SupabaseClient) {
     }
   }
 
+  async function replaceHomepageImage(
+    currentStoragePath: string | null,
+    file: File,
+  ): Promise<string> {
+    const path = await uploadMediaFile("homepage", file);
+    if (currentStoragePath) {
+      await deleteMediaFile(currentStoragePath);
+    }
+    return path;
+  }
+
   return {
     listPribaImmeubles,
     listAllProjects,
@@ -270,6 +281,7 @@ export function createAdminService(client: SupabaseClient) {
     setCoverMedia,
     listAllSettings,
     upsertSetting,
+    replaceHomepageImage,
   };
 }
 

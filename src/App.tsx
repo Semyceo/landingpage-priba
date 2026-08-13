@@ -29,6 +29,11 @@ const AdminDashboardPage = lazy(() =>
     default: m.AdminDashboardPage,
   })),
 );
+const AdminHomepageEditorPage = lazy(() =>
+  import("@/pages/admin/AdminHomepageEditorPage").then((m) => ({
+    default: m.AdminHomepageEditorPage,
+  })),
+);
 const AdminProjectEditorPage = lazy(() =>
   import("@/pages/admin/AdminProjectEditorPage").then((m) => ({
     default: m.AdminProjectEditorPage,
@@ -54,6 +59,10 @@ export default function App() {
               <Route element={<RequireAdminRoute />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboardPage />} />
+                  <Route
+                    path="accueil"
+                    element={<AdminHomepageEditorPage />}
+                  />
                   <Route
                     path="projets/:projectId"
                     element={<AdminProjectEditorPage />}

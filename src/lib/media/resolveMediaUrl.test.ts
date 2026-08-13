@@ -44,6 +44,23 @@ describe("resolveMediaUrl", () => {
     ).toBe("https://cdn.example.com/photo.jpg");
   });
 
+  it("converts a homepage storage_path into a public Supabase URL", () => {
+    const src = resolveMediaUrl(
+      {
+        external_url: null,
+        storage_path: "homepage/e61f5526-829e-4de0-8878-ed1cbeb37a43-facade.jpg",
+      },
+      toPublicUrl,
+    );
+
+    expect(src).toBe(
+      "https://test-project.supabase.co/storage/v1/object/public/priba-site-media/homepage/e61f5526-829e-4de0-8878-ed1cbeb37a43-facade.jpg",
+    );
+    expect(src).not.toBe(
+      "homepage/e61f5526-829e-4de0-8878-ed1cbeb37a43-facade.jpg",
+    );
+  });
+
   it("does not treat a relative storage_path as a site-relative img src", () => {
     const src = resolveMediaUrl(
       { external_url: null, storage_path: "project-id/photo.jpg" },

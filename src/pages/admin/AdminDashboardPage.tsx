@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import { FilePlus2, PencilLine } from "lucide-react";
+import { Link, useNavigate } from "react-router";
 import { adminService } from "@/features/admin/api/adminService";
 import { slugify } from "@/lib/utils";
 import { LoadingState, ErrorState } from "@/components/ui/StateViews";
@@ -63,14 +63,22 @@ export function AdminDashboardPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="font-display text-3xl text-navy">
-          Fiches vitrine des projets
-        </h1>
-        <p className="mt-2 text-sm text-stone">
-          Gérez les textes, photos, plans et visites virtuelles publiés sur le
-          site public à partir des immeubles de votre entreprise.
-        </p>
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h1 className="font-display text-3xl text-navy">
+            Fiches vitrine des projets
+          </h1>
+          <p className="mt-2 text-sm text-stone">
+            Gérez les textes, photos, plans et visites virtuelles publiés sur le
+            site public à partir des immeubles de votre entreprise.
+          </p>
+        </div>
+        <Link
+          to="/admin/accueil"
+          className="inline-flex items-center justify-center rounded-full border border-navy/20 px-4 py-2 text-xs font-medium uppercase tracking-wider text-navy hover:border-navy"
+        >
+          Modifier la page d'accueil
+        </Link>
       </div>
 
       {error && <ErrorState message={error} />}

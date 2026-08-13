@@ -32,6 +32,30 @@ export function validateMediaFile(file: File): string | null {
   return null;
 }
 
+const HOMEPAGE_IMAGE_MIME_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const;
+
+export function validateHomepageImageFile(file: File): string | null {
+  if (!HOMEPAGE_IMAGE_MIME_TYPES.includes(
+    file.type as (typeof HOMEPAGE_IMAGE_MIME_TYPES)[number],
+  )) {
+    return "Format non autorisé. Utilisez une image JPEG, PNG ou WebP.";
+  }
+
+  if (file.size > MAX_MEDIA_FILE_SIZE_BYTES) {
+    return "Le fichier dépasse la taille maximale autorisée de 15 Mo.";
+  }
+
+  if (file.size === 0) {
+    return "Le fichier sélectionné est vide.";
+  }
+
+  return null;
+}
+
 export function isAllowedVirtualTourEmbedUrl(url: string): boolean {
   try {
     const parsed = new URL(url);

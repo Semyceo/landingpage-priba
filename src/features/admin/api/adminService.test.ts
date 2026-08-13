@@ -456,6 +456,58 @@ describe("adminService.setCoverMedia", () => {
   });
 });
 
+describe("adminService.replaceHomepageImage", () => {
+  it("uploads under homepage/ then deletes the previous storage file", async () => {
+    const upload = vi.fn().mockResolvedValue({ error: null });
+    const remove = vi.fn().mockResolvedValue({ error: null });
+    const client = makeMockClient({ storage: { upload, remove } });
+    const service = createAdminService(client);
+
+    const file = new File(["content"], "nouvelle-facade.jpg", {
+      type: "image/jpeg",
+    });
+
+    const path = await service.replaceHomepageImage(
+      "homepage/old-facade.jpg",
+      file,
+    );
+
+    expect(path.startsWith("homepage/")).toBe(true);
+    expect(path).toMatch(/nouvelle-facade\.jpg$/);
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect(remove).toHaveBeenCalledWith(["homepage/old-facade.jpg"]);
+  });
+
+  it("skips storage deletion when there is no previous file", async () => {
+    const upload = vi.fn().mockResolvedValue({ error: null });
+    const remove = vi.fn().mockResolvedValue({ error: null });
+    const client = makeMockClient({ storage: { upload, remove } });
+    const service = createAdminService(client);
+
+    const file = new File(["content"], "hero.jpg", { type: "image/jpeg" });
+    await service.replaceHomepageImage(null, file);
+
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect(remove).not.toHaveBeenCalled();
+  });
+
+  it("does not delete the previous file when the new upload fails", async () => {
+    const upload = vi
+      .fn()
+      .mockResolvedValue({ error: { message: "quota exceeded" } });
+    const remove = vi.fn().mockResolvedValue({ error: null });
+    const client = makeMockClient({ storage: { upload, remove } });
+    const service = createAdminService(client);
+
+    const file = new File(["content"], "hero.jpg", { type: "image/jpeg" });
+
+    await expect(
+      service.replaceHomepageImage("homepage/old.jpg", file),
+    ).rejects.toThrow(/quota exceeded/);
+    expect(remove).not.toHaveBeenCalled();
+  });
+});
+
 describe("adminService.listAllSettings", () => {
   it("returns all settings rows", async () => {
     const settings = [{ key: "hero", value: {} }];

@@ -26,10 +26,15 @@ import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
 import {
   getCompanyStorySettings,
   getContactSettings,
+  getCtaSettings,
+  getEngagementsSettings,
+  getFeaturedProjectsSettings,
   getHeroSettings,
+  getSeoHomeSettings,
   getStatsSettings,
 } from "@/features/catalog/settingsTypes";
 import { ProjectCard } from "@/features/catalog/components/ProjectCard";
+import { mediaSrc } from "@/lib/media/mediaSrc";
 import { Seo } from "@/components/seo/Seo";
 import {
   buildGraph,
@@ -38,26 +43,7 @@ import {
   buildWebSite,
 } from "@/lib/seo/structuredData";
 
-const ENGAGEMENTS = [
-  {
-    icon: Award,
-    title: "30 ans d'expérience",
-    description:
-      "Depuis 1989, PRIBA sélectionne les meilleurs emplacements et les meilleurs matériaux pour chaque résidence.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Qualité maîtrisée",
-    description:
-      "Suivi rigoureux de chantier, finitions haut de gamme et respect des délais annoncés.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Accompagnement personnalisé",
-    description:
-      "Un interlocuteur dédié du premier contact à la remise des clés, pour un parcours d'achat serein.",
-  },
-];
+const ENGAGEMENT_ICONS = [Award, ShieldCheck, HeartHandshake];
 
 export function HomePage() {
   const { settings } = useSiteSettings();
@@ -68,7 +54,13 @@ export function HomePage() {
   const story = getCompanyStorySettings(settings);
   const stats = getStatsSettings(settings);
   const contact = getContactSettings(settings);
+  const featuredCopy = getFeaturedProjectsSettings(settings);
+  const engagements = getEngagementsSettings(settings);
+  const cta = getCtaSettings(settings);
+  const seo = getSeoHomeSettings(settings);
   const featuredProjects = projects.slice(0, 3);
+  const heroSrc = mediaSrc(hero.image);
+  const storySrc = mediaSrc(story.image);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -82,8 +74,8 @@ export function HomePage() {
   return (
     <div>
       <Seo
-        title="PRIBA — Promoteur immobilier en Tunisie depuis 1989"
-        description="PRIBA conçoit et livre des résidences haut standing en Tunisie depuis 1989 : appartements, places de parking et celliers, du plan à la remise des clés."
+        title={seo.title}
+        description={seo.description}
         path="/"
         jsonLd={buildGraph([
           buildOrganization(contact),
@@ -102,9 +94,9 @@ export function HomePage() {
           style={prefersReducedMotion ? undefined : { y: heroImageY }}
         >
           <motion.img
-            src="/demo-media/hedi-3/facade-hero.jpg"
-            alt=""
-            aria-hidden="true"
+            src={heroSrc}
+            alt={hero.image.alt}
+            aria-hidden={!hero.image.alt || undefined}
             width={1920}
             height={1434}
             fetchPriority="high"
@@ -167,7 +159,7 @@ export function HomePage() {
                 className="mt-4 flex flex-wrap gap-4"
               >
                 <Button as="link" to="/projets" size="lg" variant="secondary">
-                  Découvrir nos projets
+                  {hero.cta_primary}
                 </Button>
                 <Button
                   as="link"
@@ -176,7 +168,7 @@ export function HomePage() {
                   variant="ghost"
                   className="border-ivory/40 text-ivory hover:border-gold hover:text-gold-soft"
                 >
-                  Nous contacter
+                  {hero.cta_secondary}
                 </Button>
               </motion.div>
             </motion.div>
@@ -213,8 +205,8 @@ export function HomePage() {
           <ImageReveal className="aspect-[4/3] rounded-3xl">
             <Parallax amplitude={8} className="h-full w-full">
               <img
-                src="/demo-media/hedi-3/lobby.jpg"
-                alt="Hall d'entrée d'une résidence PRIBA"
+                src={storySrc}
+                alt={story.image.alt}
                 width={1920}
                 height={1434}
                 loading="lazy"
@@ -225,7 +217,7 @@ export function HomePage() {
           </ImageReveal>
           <div>
             <Reveal>
-              <SectionHeading eyebrow="Depuis 1989" title={story.title} />
+              <SectionHeading eyebrow={story.eyebrow} title={story.title} />
             </Reveal>
             <Reveal delay={0.15}>
               <p className="mt-6 text-base leading-relaxed text-stone">
@@ -260,9 +252,9 @@ export function HomePage() {
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <Reveal>
               <SectionHeading
-                eyebrow="Nos réalisations"
-                title="Résidences en cours de commercialisation"
-                subtitle="Découvrez nos résidences haut standing, du studio au grand appartement familial."
+                eyebrow={featuredCopy.eyebrow}
+                title={featuredCopy.title}
+                subtitle={featuredCopy.subtitle}
               />
             </Reveal>
             <Reveal delay={0.2}>
@@ -299,18 +291,20 @@ export function HomePage() {
           <Reveal>
             <SectionHeading
               align="center"
-              eyebrow="Nos engagements"
-              title="Un savoir-faire au service de votre projet de vie"
+              eyebrow={engagements.eyebrow}
+              title={engagements.title}
               className="mx-auto"
             />
           </Reveal>
           <StaggerGroup stagger={0.15} className="mt-12 grid gap-8 sm:grid-cols-3">
-            {ENGAGEMENTS.map((item) => (
+            {engagements.items.map((item, index) => {
+              const Icon = ENGAGEMENT_ICONS[index] ?? Award;
+              return (
               <StaggerItem
-                key={item.title}
+                key={`${item.title}-${index}`}
                 className="rounded-3xl border border-line bg-white p-8 text-center"
               >
-                <item.icon
+                <Icon
                   className="mx-auto h-8 w-8 text-gold"
                   aria-hidden="true"
                 />
@@ -321,7 +315,8 @@ export function HomePage() {
                   {item.description}
                 </p>
               </StaggerItem>
-            ))}
+              );
+            })}
           </StaggerGroup>
         </Container>
       </section>
@@ -330,14 +325,12 @@ export function HomePage() {
         <Container>
           <Reveal>
             <h2 className="font-display text-3xl sm:text-4xl">
-              Prêt à trouver votre résidence d'exception&nbsp;?
+              {cta.title}
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mx-auto mt-4 max-w-xl text-ivory/80">
-              Nos conseillers vous accompagnent pour choisir l'appartement, la
-              place de parking ou le cellier qui correspond à votre projet de
-              vie.
+              {cta.body}
             </p>
           </Reveal>
         </Container>

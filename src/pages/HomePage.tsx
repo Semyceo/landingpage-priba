@@ -312,19 +312,6 @@ export function HomePage() {
               vie.
             </p>
           </Reveal>
-          <Reveal delay={0.3}>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Button
-                as="link"
-                to="/contact"
-                size="lg"
-                variant="ghost"
-                className="border-ivory/40 text-ivory hover:border-gold hover:text-gold-soft"
-              >
-                Demander un rendez-vous
-              </Button>
-            </div>
-          </Reveal>
         </Container>
       </section>
     </div>

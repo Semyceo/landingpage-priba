@@ -17,8 +17,12 @@ export function Footer() {
         <Container className="grid gap-12 py-16 md:grid-cols-3">
           <StaggerItem>
             <img
-              src="/logo-priba.png"
+              src="/logo-priba-inverse.svg"
               alt="PRIBA Promotion Immobilière Ben Ayed"
+              width={252}
+              height={110}
+              loading="lazy"
+              decoding="async"
               className="h-12 w-auto"
             />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
@@ -64,7 +68,9 @@ export function Footer() {
               )}
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>{contact.email}</span>
+                <a href={`mailto:${contact.email}`} className="hover:text-ivory">
+                  {contact.email}
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
@@ -76,8 +82,8 @@ export function Footer() {
       </StaggerGroup>
 
       <div className="border-t border-ivory/10 py-16">
-        <Container className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div className="overflow-hidden rounded-2xl border border-ivory/10">
+        <Container className="grid gap-12 md:grid-cols-3 md:items-center">
+          <div className="overflow-hidden rounded-2xl border border-ivory/10 md:col-span-2">
             <iframe
               title="Localisation PRIBA"
               src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}

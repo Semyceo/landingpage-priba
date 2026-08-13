@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
-import { FilePlus2, PencilLine } from "lucide-react";
+import { FilePlus2, Home, PencilLine } from "lucide-react";
+import { Link, useNavigate } from "react-router";
 import { adminService } from "@/features/admin/api/adminService";
 import { slugify } from "@/lib/utils";
 import { LoadingState, ErrorState } from "@/components/ui/StateViews";
@@ -63,6 +63,27 @@ export function AdminDashboardPage() {
 
   return (
     <div>
+      <Link
+        to="/admin/accueil"
+        className="mb-8 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-6 transition-colors hover:border-gold"
+      >
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy text-gold">
+            <Home className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="font-display text-xl text-navy">Page d'accueil du site</h2>
+            <p className="mt-1 text-sm text-stone">
+              Modifier les textes et les photos publiés sur priba.tn — sans
+              changer la structure de la page.
+            </p>
+          </div>
+        </div>
+        <span className="hidden shrink-0 rounded-full bg-navy px-4 py-2 text-xs font-medium uppercase tracking-wider text-ivory sm:inline">
+          Modifier
+        </span>
+      </Link>
+
       <div className="mb-8">
         <h1 className="font-display text-3xl text-navy">
           Fiches vitrine des projets

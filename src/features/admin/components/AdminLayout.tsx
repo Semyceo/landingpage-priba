@@ -1,7 +1,12 @@
-import { Link, Outlet, useNavigate } from "react-router";
+import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { LogOut } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { useAuth } from "@/features/auth/AuthContext";
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `text-xs font-medium uppercase tracking-wider transition-colors ${
+    isActive ? "text-gold" : "text-ivory/70 hover:text-ivory"
+  }`;
 
 export function AdminLayout() {
   const { signOut, session } = useAuth();
@@ -15,10 +20,20 @@ export function AdminLayout() {
   return (
     <div className="min-h-screen bg-ivory-soft">
       <header className="border-b border-line bg-navy text-ivory">
-        <Container className="flex h-16 items-center justify-between">
-          <Link to="/admin" className="font-display text-lg tracking-wide">
-            Espace PRIBA — Vitrine
-          </Link>
+        <Container className="flex h-16 items-center justify-between gap-6">
+          <div className="flex items-center gap-8">
+            <Link to="/admin" className="font-display text-lg tracking-wide">
+              Espace PRIBA — Vitrine
+            </Link>
+            <nav className="flex items-center gap-4" aria-label="Administration">
+              <NavLink to="/admin" end className={navLinkClass}>
+                Projets
+              </NavLink>
+              <NavLink to="/admin/accueil" className={navLinkClass}>
+                Page d'accueil
+              </NavLink>
+            </nav>
+          </div>
           <div className="flex items-center gap-4 text-sm text-ivory/70">
             <span className="hidden sm:inline">{session?.user.email}</span>
             <button

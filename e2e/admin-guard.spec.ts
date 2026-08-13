@@ -6,6 +6,11 @@ test.describe("Espace admin protégé", () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
+  test("l'accès direct à /admin/accueil redirige vers /login", async ({ page }) => {
+    await page.goto("/admin/accueil");
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
   test("la page /login affiche le formulaire de connexion PRIBA", async ({ page }) => {
     await page.goto("/login");
     await expect(page.getByRole("heading", { name: "Espace PRIBA" })).toBeVisible();

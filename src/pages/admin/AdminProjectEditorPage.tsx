@@ -22,6 +22,7 @@ import type {
   PribaSiteProjectRow,
   TourType,
 } from "@/types/database";
+import { resolveMediaUrl } from "@/lib/media/resolveMediaUrl";
 
 type MediaTab = Extract<MediaKind, "photo" | "plan" | "virtual_tour">;
 
@@ -30,12 +31,6 @@ const TAB_LABELS: Record<MediaTab, string> = {
   plan: "Plans",
   virtual_tour: "Visite virtuelle",
 };
-
-function mediaPreviewUrl(media: PribaSiteMediaRow, resolveStorageUrl: (path: string) => string) {
-  if (media.external_url) return media.external_url;
-  if (media.storage_path) return resolveStorageUrl(media.storage_path);
-  return "";
-}
 
 export function AdminProjectEditorPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -462,7 +457,7 @@ function MediaManager({
           >
             <div className="relative aspect-[4/3] bg-ivory-soft">
               <img
-                src={mediaPreviewUrl(item, adminService.getMediaPublicUrl)}
+                src={resolveMediaUrl(item, adminService.getMediaPublicUrl)}
                 alt={item.alt_text}
                 className="h-full w-full object-cover"
               />

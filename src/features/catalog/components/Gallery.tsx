@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { PribaSiteMediaRow } from "@/types/database";
-
-function mediaUrl(media: PribaSiteMediaRow): string {
-  return media.external_url ?? media.storage_path ?? "";
-}
+import { mediaSrc } from "@/lib/media/mediaSrc";
 
 export function Gallery({ photos }: { photos: PribaSiteMediaRow[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -46,7 +43,7 @@ export function Gallery({ photos }: { photos: PribaSiteMediaRow[] }) {
             className="group overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
           >
             <img
-              src={mediaUrl(photo)}
+              src={mediaSrc(photo)}
               alt={photo.alt_text}
               width={1200}
               height={900}
@@ -87,7 +84,7 @@ export function Gallery({ photos }: { photos: PribaSiteMediaRow[] }) {
 
           <figure className="max-h-[85vh] max-w-4xl">
             <img
-              src={mediaUrl(photos[activeIndex])}
+              src={mediaSrc(photos[activeIndex])}
               alt={photos[activeIndex].alt_text}
               className="max-h-[75vh] w-full rounded-xl object-contain"
             />

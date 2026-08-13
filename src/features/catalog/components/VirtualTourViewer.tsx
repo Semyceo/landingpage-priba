@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 import { Move, ZoomIn, ZoomOut } from "lucide-react";
 import type { PribaSiteMediaRow } from "@/types/database";
 import { toEmbeddableUrl } from "@/features/catalog/embedUrl";
+import { mediaSrc } from "@/lib/media/mediaSrc";
 
 const MIN_SCALE = 1;
 const MAX_SCALE = 2.5;
@@ -122,7 +123,7 @@ export function VirtualTourViewer({ tour }: { tour: PribaSiteMediaRow }) {
     );
   }
 
-  const imageUrl = tour.external_url ?? tour.storage_path;
+  const imageUrl = mediaSrc(tour);
   if (tour.tour_type === "panorama" && imageUrl) {
     return <PanoramaViewer imageUrl={imageUrl} alt={tour.alt_text} />;
   }

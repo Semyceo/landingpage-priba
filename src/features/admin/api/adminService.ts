@@ -10,8 +10,7 @@ import type {
   PribaSiteProjectUpdate,
   PribaSiteSettingsRow,
 } from "@/types/database";
-
-const MEDIA_BUCKET = "priba-site-media";
+import { MEDIA_BUCKET } from "@/lib/media/resolveMediaUrl";
 
 export function createAdminService(client: SupabaseClient) {
   async function listPribaImmeubles(): Promise<ImmeubleRow[]> {

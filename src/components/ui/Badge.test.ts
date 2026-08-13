@@ -11,6 +11,12 @@ describe("normalizeStatus", () => {
     expect(normalizeStatus("réservé")).toBe("reserve");
   });
 
+  it("maps the exact CRM statut values used in appartements.statut", () => {
+    expect(normalizeStatus("disponible")).toBe("disponible");
+    expect(normalizeStatus("reserve")).toBe("reserve");
+    expect(normalizeStatus("vendu")).toBe("vendu");
+  });
+
   it("recognizes sold units", () => {
     expect(normalizeStatus("Vendu")).toBe("vendu");
   });

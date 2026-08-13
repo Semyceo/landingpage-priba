@@ -1,8 +1,5 @@
 import type { PribaSiteMediaRow } from "@/types/database";
-
-function mediaUrl(media: PribaSiteMediaRow): string {
-  return media.external_url ?? media.storage_path ?? "";
-}
+import { mediaSrc } from "@/lib/media/mediaSrc";
 
 export function PlansGrid({ plans }: { plans: PribaSiteMediaRow[] }) {
   if (plans.length === 0) {
@@ -18,7 +15,7 @@ export function PlansGrid({ plans }: { plans: PribaSiteMediaRow[] }) {
             className="overflow-hidden rounded-2xl border border-line bg-white"
           >
             <img
-              src={mediaUrl(plan)}
+              src={mediaSrc(plan)}
               alt={plan.alt_text}
               loading="lazy"
               className="aspect-[4/3] w-full bg-ivory-soft object-contain p-2"

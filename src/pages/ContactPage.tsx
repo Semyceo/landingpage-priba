@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { env } from "@/lib/env";
+import { quoteRequestEndpoint } from "@/lib/quoteRequestApi";
 import { useSiteSettings } from "@/features/catalog/hooks/useSiteSettings";
 import { getContactSettings } from "@/features/catalog/settingsTypes";
 import { catalogService } from "@/features/catalog/api/catalogService";
@@ -108,14 +109,9 @@ export function ContactPage() {
     event.preventDefault();
     if (!runValidation()) return;
 
-    if (!env.VITE_QUOTE_API_URL) {
-      setEmailStatus("error");
-      return;
-    }
-
     setEmailStatus("sending");
     try {
-      const response = await fetch(`${env.VITE_QUOTE_API_URL}/api/quote-request`, {
+      const response = await fetch(quoteRequestEndpoint(env.VITE_QUOTE_API_URL), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),

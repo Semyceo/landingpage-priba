@@ -32,3 +32,6 @@ playwright/.cache
 
 # Git worktrees (local scratch, never commit)
 .worktrees/
+
+.env
+server/.env

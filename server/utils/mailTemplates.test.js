@@ -24,6 +24,32 @@ describe("quoteRequestEmail", () => {
     expect(mail.html).toContain("Amine Ben Ayed");
     expect(mail.html).toContain("Résidence HEDI 3");
     expect(mail.html).toContain("Appartement A1 — S+2");
+
+    const labels = [
+      "Nom complet",
+      "E-mail",
+      "Téléphone",
+      "Résidence souhaitée",
+      "Bloc",
+      "Bien souhaité",
+      "Message",
+    ];
+    for (const label of labels) {
+      expect(mail.html).toMatch(
+        new RegExp(
+          `<td valign="top" align="left" width="180"[^>]*>${label}</td>`,
+        ),
+      );
+    }
+    expect(mail.html).toContain("Je souhaite visiter la résidence.");
+  });
+
+  it("turns message line breaks into <br> for Gmail", () => {
+    const mail = quoteRequestEmail("contact@priba.tn", {
+      ...request,
+      message: "ligne 1\nligne 2",
+    });
+    expect(mail.html).toContain("ligne 1<br>ligne 2");
   });
 
   it("escapes HTML special characters to prevent markup injection", () => {

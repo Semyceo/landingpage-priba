@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
-import { sendEmail } from "./utils/sendEmail.js";
+import { getMailConfig, sendEmail, verifyMailTransport } from "./utils/sendEmail.js";
 import { quoteRequestEmail } from "./utils/mailTemplates.js";
 import { parseAllowedOrigins } from "./utils/allowedOrigins.js";
 
@@ -20,6 +20,14 @@ if (allowedOrigins.length === 0) {
   console.error(
     "ALLOWED_ORIGIN is not configured — refusing to start with an open CORS policy.",
   );
+  process.exit(1);
+}
+
+let mailConfig;
+try {
+  mailConfig = getMailConfig();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 }
 
@@ -48,18 +56,8 @@ app.post("/api/quote-request", quoteRequestLimiter, async (req, res) => {
     return res.status(400).json({ error: "Formulaire invalide." });
   }
 
-  const recipient =
-    process.env.QUOTE_RECIPIENT_EMAIL ||
-    process.env.GMAIL_USER ||
-    process.env.SMTP_USER;
-
-  if (!recipient) {
-    console.error("QUOTE_RECIPIENT_EMAIL is not configured");
-    return res.status(500).json({ error: "Service e-mail non configuré." });
-  }
-
   try {
-    await sendEmail(quoteRequestEmail(recipient, parsed.data));
+    await sendEmail(quoteRequestEmail(mailConfig.recipient, parsed.data));
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error("Failed to send quote request email:", error);
@@ -70,6 +68,16 @@ app.post("/api/quote-request", quoteRequestLimiter, async (req, res) => {
 app.get("/health", (_req, res) => res.status(200).send("ok"));
 
 const port = process.env.PORT ?? 3001;
+
+try {
+  await verifyMailTransport();
+} catch (error) {
+  console.error("SMTP authentication failed. Check GMAIL_PASS / SMTP credentials.", error);
+  process.exit(1);
+}
+
 app.listen(port, () => {
-  console.log(`priba-quote-api listening on port ${port}`);
+  console.log(
+    `priba-quote-api listening on port ${port} (mail → ${mailConfig.recipient})`,
+  );
 });

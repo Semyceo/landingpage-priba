@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "npm --prefix server start",
     "build": "tsc -b && vite build && node scripts/generate-sitemap.mjs",
     "lint": "oxlint",
     "preview": "vite preview",

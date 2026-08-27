@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+const emptyToUndefined = (value: unknown) =>
+  value === "" || value === undefined ? undefined : value;
+
 const envSchema = z.object({
   VITE_SUPABASE_URL: z.string().url({
     message: "VITE_SUPABASE_URL doit être une URL Supabase valide.",
@@ -7,19 +10,25 @@ const envSchema = z.object({
   VITE_SUPABASE_ANON_KEY: z.string().min(20, {
     message: "VITE_SUPABASE_ANON_KEY est manquante ou invalide.",
   }),
-  VITE_QUOTE_API_URL: z
-    .string()
-    .url({
-      message: "VITE_QUOTE_API_URL doit être une URL valide vers l'API de devis.",
-    })
-    .optional(),
-  VITE_SITE_URL: z
-    .string()
-    .url({
-      message:
-        "VITE_SITE_URL doit être l'URL absolue du site publié (ex. https://priba.tn).",
-    })
-    .optional(),
+  VITE_QUOTE_API_URL: z.preprocess(
+    emptyToUndefined,
+    z
+      .string()
+      .url({
+        message: "VITE_QUOTE_API_URL doit être une URL valide vers l'API de devis.",
+      })
+      .optional(),
+  ),
+  VITE_SITE_URL: z.preprocess(
+    emptyToUndefined,
+    z
+      .string()
+      .url({
+        message:
+          "VITE_SITE_URL doit être l'URL absolue du site publié (ex. https://priba.tn).",
+      })
+      .optional(),
+  ),
 });
 
 function loadEnv() {
